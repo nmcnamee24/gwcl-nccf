@@ -1,0 +1,9 @@
+run,local_concept,combined_concept,fit_noise,calibration_A_noise,calibration_B_noise,validation_noise,test_noise,validation_mergers,test_mergers
+O4a,1,1,1500,100,150,250,500,10,21
+O4a,2,2,1500,100,150,250,500,9,18
+O4a,3,3,1500,100,150,250,500,9,19
+O4a,4,4,1500,100,150,250,500,11,19
+O4b,1,5,1500,100,150,250,500,10,20
+O4b,2,6,1500,100,150,250,500,11,23
+O4b,3,7,1500,100,150,250,500,16,31
+O4b,4,8,1500,100,150,250,500,8,15

@@ -1,0 +1,67 @@
+% Generated cross-document labels; refresh with tools/build_paper.py.
+\newlabel{app:preprocessing}{{A}{1}{\texorpdfstring {\hskip -1em.~}{}Preprocessing details}{appendix.A}{}}
+\newlabel{app:preprocessing@cref}{{[section][1][]A}{[1][1][]1}{}{}{}}
+\newlabel{app:implementation-details}{{B}{1}{\texorpdfstring {\hskip -1em.~}{}\texorpdfstring {\brownrevision {Implementation and data provenance}}{Implementation and data provenance}}{appendix.B}{}}
+\newlabel{app:implementation-details@cref}{{[section][2][]B}{[1][1][]1}{}{}{}}
+\newlabel{app:update-procedure}{{C}{2}{\texorpdfstring {\hskip -1em.~}{}Update procedure}{appendix.C}{}}
+\newlabel{app:update-procedure@cref}{{[section][3][]C}{[1][2][]2}{}{}{}}
+\newlabel{app:nccf-additional}{{D}{2}{\texorpdfstring {\hskip -1em.~}{}Additional NCCF results}{appendix.D}{}}
+\newlabel{app:nccf-additional@cref}{{[section][4][]D}{[1][2][]2}{}{}{}}
+\newlabel{tab:nccf-counts}{{1}{3}{Per-seed true positives (TP) and false positives (FP) of NCCF on the test set after the last concept. The test set contains 77 mergers and 2000 noise clips for O4a, 89 and 2000 for O4b, and 166 and 4000 for O4a$\rightarrow $O4b}{table.caption.4}{}}
+\newlabel{tab:nccf-counts@cref}{{[table][1][]1}{[1][2][]3}{}{}{}}
+\newlabel{tab:nccf-threshold}{{2}{3}{Threshold sensitivity of NCCF on fixed scores (F1, mean $\pm $ sample standard deviation over three seeds). The noise percentiles are computed on the threshold set. The per-concept policy selects one validation threshold for each concept. The last row selects the threshold on test labels and is reported as an upper reference only. The best mean among the valid policies is in bold}{table.caption.4}{}}
+\newlabel{tab:nccf-threshold@cref}{{[table][2][]2}{[1][2][]3}{}{}{}}
+\newlabel{app:nccf-stage-audit}{{E}{3}{\texorpdfstring {\hskip -1em.~}{}Incoming and retention evaluation}{appendix.E}{}}
+\newlabel{app:nccf-stage-audit@cref}{{[section][5][]E}{[1][3][]3}{}{}{}}
+\newlabel{app:strategy-continual}{{F}{3}{\texorpdfstring {\hskip -1em.~}{}Continual metrics of the competitors}{appendix.F}{}}
+\newlabel{app:strategy-continual@cref}{{[section][6][]F}{[1][3][]3}{}{}{}}
+\newlabel{tab:ablation-full}{{3}{4}{Complete ablation of NCCF after the last concept (validation policy, mean $\pm $ sample standard deviation over three seeds). E, R, and A denote the energy score, the replay AE, and the RPC AE. The best mean in each column is in bold}{table.caption.5}{}}
+\newlabel{tab:ablation-full@cref}{{[table][3][]3}{[1][2][]4}{}{}{}}
+\newlabel{tab:fpr-target}{{4}{4}{NCCF with thresholds set to a target false-positive rate on the threshold set. The last column is the false-positive rate measured on the test noise clips}{table.caption.5}{}}
+\newlabel{tab:fpr-target@cref}{{[table][4][]4}{[1][2][]4}{}{}{}}
+\newlabel{app:bwt-analysis}{{G}{4}{\texorpdfstring {\hskip -1em.~}{}Backward transfer analysis}{appendix.G}{}}
+\newlabel{app:bwt-analysis@cref}{{[section][7][]G}{[1][4][]4}{}{}{}}
+\newlabel{eq:final-bwt}{{2}{4}{\texorpdfstring {\hskip -1em.~}{}Backward transfer analysis}{equation.2}{}}
+\newlabel{eq:final-bwt@cref}{{[equation][2][]2}{[1][4][]4}{}{}{}}
+\newlabel{tab:nccf-complete-continual}{{5}{5}{Complete NCCF continual metrics, mean $\pm $ sample standard deviation over three seeds. Incoming performance averages the diagonal, previous-concept performance averages the strict lower triangle, and lifelong performance averages the lower triangle including its diagonal. We compute each aggregate within a seed before summarizing the seeds. F1 uses the threshold selected on labeled validation data at each stage}{table.caption.13}{}}
+\newlabel{tab:nccf-complete-continual@cref}{{[table][5][]5}{[1][3][]5}{}{}{}}
+\newlabel{tab:nccf-diagonal-available}{{6}{5}{NCCF on the most recent concept after the last stage of each scenario. F1 uses the validation threshold of the scenario}{table.caption.15}{}}
+\newlabel{tab:nccf-diagonal-available@cref}{{[table][6][]6}{[1][3][]5}{}{}{}}
+\newlabel{tab:legacy-diagonal}{{7}{5}{Incoming performance of unaligned fusion. For each seed, we average the diagonal entries of $M$, and we then summarize the three seed averages. F1 uses the validation threshold selected at each stage}{table.caption.15}{}}
+\newlabel{tab:legacy-diagonal@cref}{{[table][7][]7}{[1][3][]5}{}{}{}}
+\newlabel{tab:legacy-retention}{{8}{5}{Retention of unaligned fusion on previous concepts, with the same aggregation as in Table \ref {tab:legacy-diagonal}}{table.caption.15}{}}
+\newlabel{tab:legacy-retention@cref}{{[table][8][]8}{[1][3][]5}{}{}{}}
+\newlabel{app:forgetting-forward}{{H}{6}{\texorpdfstring {\hskip -1em.~}{}Forgetting and forward transfer}{appendix.H}{}}
+\newlabel{app:forgetting-forward@cref}{{[section][8][]H}{[1][6][]6}{}{}{}}
+\newlabel{eq:rwalk-forgetting}{{3}{6}{\texorpdfstring {\hskip -1em.~}{}Peak-based forgetting}{equation.3}{}}
+\newlabel{eq:rwalk-forgetting@cref}{{[equation][3][]3}{[1][6][]6}{}{}{}}
+\newlabel{fig:nccf-bwt-trajectory}{{1}{7}{NCCF ROC-AUC change from the checkpoint at which each concept was learned, averaged over three seeds. All panels share one color scale. Gray upper-triangle entries denote future concepts without evaluations; diagonal entries are zero by definition. The outlined final-row entries enter BWT, excluding the last concept. Panel annotations report mean BWT and its sample standard deviation across seeds. Dashed lines separate O4a and O4b in the combined scenario}{figure.caption.25}{}}
+\newlabel{fig:nccf-bwt-trajectory@cref}{{[figure][1][]1}{[1][6][]7}{}{}{}}
+\newlabel{eq:post-forgetting}{{4}{7}{\texorpdfstring {\hskip -1em.~}{}Peak-based forgetting}{equation.4}{}}
+\newlabel{eq:post-forgetting@cref}{{[equation][4][]4}{[1][6][]7}{}{}{}}
+\newlabel{eq:nonnegative-forgetting}{{5}{7}{\texorpdfstring {\hskip -1em.~}{}Peak-based forgetting}{equation.5}{}}
+\newlabel{eq:nonnegative-forgetting@cref}{{[equation][5][]5}{[1][7][]7}{}{}{}}
+\newlabel{tab:bwt-main}{{12}{8}{Backward transfer (BWT) of ROC-AUC, mean $\pm $ sample standard deviation over three seeds. Positive values indicate that performance on earlier concepts improved after later updates. The best mean in each column is in bold. NCCF uses its verified aligned checkpoint trajectory}{table.caption.23}{}}
+\newlabel{tab:bwt-main@cref}{{[table][12][]12}{[1][6][]8}{}{}{}}
+\newlabel{eq:gem-fwt}{{6}{8}{\texorpdfstring {\hskip -1em.~}{}Forward transfer and the reference model}{equation.6}{}}
+\newlabel{eq:gem-fwt@cref}{{[equation][6][]6}{[1][8][]8}{}{}{}}
+\newlabel{eq:pre-exposure}{{7}{8}{\texorpdfstring {\hskip -1em.~}{}Forward transfer and the reference model}{equation.7}{}}
+\newlabel{eq:pre-exposure@cref}{{[equation][7][]7}{[1][8][]8}{}{}{}}
+\newlabel{eq:forward-first}{{8}{8}{\texorpdfstring {\hskip -1em.~}{}Forward transfer and the reference model}{equation.8}{}}
+\newlabel{eq:forward-first@cref}{{[equation][8][]8}{[1][8][]8}{}{}{}}
+\newlabel{app:nccf-artifacts}{{I}{8}{\texorpdfstring {\hskip -1em.~}{}Implementation and reproducibility}{appendix.I}{}}
+\newlabel{app:nccf-artifacts@cref}{{[section][9][]I}{[1][8][]8}{}{}{}}
+\newlabel{tab:bwt-ap-f1}{{13}{9}{Backward transfer (BWT) of AP and F1, mean $\pm $ sample standard deviation over three seeds. F1 uses the validation threshold selected at each stage. The concepts and test sets are the same as in Table \ref {tab:bwt-main}. The best mean in each column is in bold. NCCF uses its verified aligned checkpoint trajectory}{table.caption.24}{}}
+\newlabel{tab:bwt-ap-f1@cref}{{[table][13][]13}{[1][6][]9}{}{}{}}
+\newlabel{tab:forgetting-auroc}{{14}{9}{ROC-AUC forgetting. Lower values indicate less loss. $F_{\rm RW}$ uses all preceding stages in Equation \ref {eq:rwalk-forgetting}; $F_+$ restricts the peak to stages after learning the concept and clips each loss at zero. Entries are means $\pm $ sample SD across three seeds; energy is deterministic. Unavailable full-history entries are marked n/a. NCCF uses independently audited complete trajectories in all three scenarios}{table.caption.26}{}}
+\newlabel{tab:forgetting-auroc@cref}{{[table][14][]14}{[1][8][]9}{}{}{}}
+\newlabel{tab:forgetting-average_precision}{{15}{10}{AP forgetting. Lower values indicate less loss. $F_{\rm RW}$ uses all preceding stages in Equation \ref {eq:rwalk-forgetting}; $F_+$ restricts the peak to stages after learning the concept and clips each loss at zero. Entries are means $\pm $ sample SD across three seeds; energy is deterministic. Unavailable full-history entries are marked n/a. NCCF uses independently audited complete trajectories in all three scenarios}{table.caption.27}{}}
+\newlabel{tab:forgetting-average_precision@cref}{{[table][15][]15}{[1][8][]10}{}{}{}}
+\newlabel{tab:forgetting-f1}{{16}{10}{F1 forgetting. Lower values indicate less loss. $F_{\rm RW}$ uses all preceding stages in Equation \ref {eq:rwalk-forgetting}; $F_+$ restricts the peak to stages after learning the concept and clips each loss at zero. Entries are means $\pm $ sample SD across three seeds; energy is deterministic. Unavailable full-history entries are marked n/a. NCCF uses independently audited complete trajectories in all three scenarios}{table.caption.28}{}}
+\newlabel{tab:forgetting-f1@cref}{{[table][16][]16}{[1][8][]10}{}{}{}}
+\newlabel{tab:forward-auroc}{{17}{10}{ROC-AUC on future concepts. $G_{\rm pre}$ is raw performance immediately before training on each concept; $\Delta _1$ subtracts the corresponding first-stage model performance. Higher values indicate better performance or larger improvement relative to that reference. These quantities use Equations \ref {eq:pre-exposure} and \ref {eq:forward-first}; they have a different reference from GEM FWT. Entries are means $\pm $ sample SD across three seeds; energy is deterministic. n/a indicates missing future-concept exports}{table.caption.29}{}}
+\newlabel{tab:forward-auroc@cref}{{[table][17][]17}{[1][8][]10}{}{}{}}
+\newlabel{tab:forward-average_precision}{{18}{11}{AP on future concepts. $G_{\rm pre}$ is raw performance immediately before training on each concept; $\Delta _1$ subtracts the corresponding first-stage model performance. Higher values indicate better performance or larger improvement relative to that reference. These quantities use Equations \ref {eq:pre-exposure} and \ref {eq:forward-first}; they have a different reference from GEM FWT. Entries are means $\pm $ sample SD across three seeds; energy is deterministic. n/a indicates missing future-concept exports}{table.caption.30}{}}
+\newlabel{tab:forward-average_precision@cref}{{[table][18][]18}{[1][8][]11}{}{}{}}
+\newlabel{tab:forward-f1}{{19}{11}{F1 on future concepts. $G_{\rm pre}$ is raw performance immediately before training on each concept; $\Delta _1$ subtracts the corresponding first-stage model performance. Higher values indicate better performance or larger improvement relative to that reference. These quantities use Equations \ref {eq:pre-exposure} and \ref {eq:forward-first}; they have a different reference from GEM FWT. Entries are means $\pm $ sample SD across three seeds; energy is deterministic. n/a indicates missing future-concept exports}{table.caption.31}{}}
+\newlabel{tab:forward-f1@cref}{{[table][19][]19}{[1][8][]11}{}{}{}}

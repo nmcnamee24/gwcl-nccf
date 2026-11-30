@@ -1,0 +1,19 @@
+\begin{table}[t]\centering\footnotesize\setlength{\tabcolsep}{2.5pt}
+\caption{Forgetting in ROC-AUC points ($100F_+$), mean $\pm$ sample standard deviation over three seeds (lower is better). For each earlier concept, we subtract its ROC-AUC after the last concept from the best ROC-AUC it reached after it was learned. The frozen model and the energy-only variant never change their scores. NCCF uses independently audited complete trajectories in all three scenarios.}
+\label{tab:forgetting-main}
+\begin{tabular}{lccc}\toprule
+Method & O4a & O4b & O4a$\rightarrow$O4b \\\midrule
+Naive & $4.13{\scriptstyle\pm4.10}$ & $1.50{\scriptstyle\pm1.19}$ & $2.26{\scriptstyle\pm0.57}$ \\
+Frozen base & $0.00{\scriptstyle\pm0.00}$ & $0.00{\scriptstyle\pm0.00}$ & $0.00{\scriptstyle\pm0.00}$ \\
+Cumulative & $0.42{\scriptstyle\pm0.73}$ & $1.08{\scriptstyle\pm0.79}$ & $1.49{\scriptstyle\pm0.77}$ \\
+Replay & $0.89{\scriptstyle\pm0.31}$ & $1.58{\scriptstyle\pm2.10}$ & $3.13{\scriptstyle\pm3.27}$ \\
+Enhanced replay & $3.15{\scriptstyle\pm1.26}$ & $0.49{\scriptstyle\pm0.57}$ & $1.83{\scriptstyle\pm1.44}$ \\
+EWC & $2.84{\scriptstyle\pm2.39}$ & $0.94{\scriptstyle\pm0.86}$ & $1.75{\scriptstyle\pm1.58}$ \\
+RPC & $1.85{\scriptstyle\pm1.56}$ & $0.00{\scriptstyle\pm0.00}$ & $1.98{\scriptstyle\pm0.55}$ \\
+% MoE adapters & $0.39{\scriptstyle\pm0.30}$ & $0.05{\scriptstyle\pm0.03}$ & $9.05{\scriptstyle\pm13.96}$ \\
+PNN & $1.76{\scriptstyle\pm0.94}$ & $1.62{\scriptstyle\pm1.43}$ & $1.06{\scriptstyle\pm0.64}$ \\
+\midrule
+NCCF (energy only) & $0.00$ & $0.00$ & $0.00$ \\
+NCCF (unaligned) & $0.57{\scriptstyle\pm0.25}$ & $0.08{\scriptstyle\pm0.14}$ & $1.09{\scriptstyle\pm0.58}$ \\
+NCCF (full) & $0.66{\scriptstyle\pm0.51}$ & $0.03{\scriptstyle\pm0.06}$ & $1.13{\scriptstyle\pm0.80}$ \\
+\bottomrule\end{tabular}\end{table}

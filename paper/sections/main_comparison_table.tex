@@ -1,0 +1,21 @@
+\begin{table*}[t]\centering\footnotesize\setlength{\tabcolsep}{2pt}
+\caption{Comparison with continual learning strategies after the last concept of each scenario. Entries are the mean $\pm$ sample standard deviation over three seeds. The best mean in each column is in bold and the second best is underlined. The last rows are NCCF and two of its ablated variants (Section \ref{subsec:rq2}).}
+\label{tab:strategy-endpoints}
+\begin{tabular}{l@{\hspace{4pt}}ccc@{\hspace{5pt}}ccc@{\hspace{5pt}}ccc}\toprule
+& \multicolumn{3}{c}{F1} & \multicolumn{3}{c}{ROC-AUC} & \multicolumn{3}{c}{AP} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}
+Method & O4a & O4b & O4a$\rightarrow$O4b & O4a & O4b & O4a$\rightarrow$O4b & O4a & O4b & O4a$\rightarrow$O4b \\\midrule
+Naive & $0.442{\scriptstyle\pm0.110}$ & $0.524{\scriptstyle\pm0.094}$ & $0.450{\scriptstyle\pm0.078}$ & $0.893{\scriptstyle\pm0.041}$ & $0.920{\scriptstyle\pm0.025}$ & $0.916{\scriptstyle\pm0.009}$ & $0.432{\scriptstyle\pm0.123}$ & $0.455{\scriptstyle\pm0.080}$ & $0.388{\scriptstyle\pm0.085}$ \\
+Frozen base & $0.299{\scriptstyle\pm0.057}$ & $0.536{\scriptstyle\pm0.033}$ & $0.346{\scriptstyle\pm0.030}$ & $0.859{\scriptstyle\pm0.018}$ & $0.923{\scriptstyle\pm0.022}$ & $0.869{\scriptstyle\pm0.017}$ & $0.272{\scriptstyle\pm0.063}$ & $0.482{\scriptstyle\pm0.067}$ & $0.268{\scriptstyle\pm0.037}$ \\
+Cumulative & $0.523{\scriptstyle\pm0.090}$ & $0.605{\scriptstyle\pm0.059}$ & $0.571{\scriptstyle\pm0.032}$ & $0.923{\scriptstyle\pm0.006}$ & $0.928{\scriptstyle\pm0.022}$ & $0.934{\scriptstyle\pm0.014}$ & $0.500{\scriptstyle\pm0.033}$ & $0.522{\scriptstyle\pm0.065}$ & $0.519{\scriptstyle\pm0.018}$ \\
+Replay & $0.506{\scriptstyle\pm0.033}$ & $0.567{\scriptstyle\pm0.098}$ & $0.534{\scriptstyle\pm0.119}$ & $0.910{\scriptstyle\pm0.007}$ & $0.921{\scriptstyle\pm0.028}$ & $0.923{\scriptstyle\pm0.032}$ & $0.479{\scriptstyle\pm0.038}$ & $0.495{\scriptstyle\pm0.099}$ & $0.462{\scriptstyle\pm0.158}$ \\
+Enhanced replay & $0.462{\scriptstyle\pm0.016}$ & $0.549{\scriptstyle\pm0.034}$ & $0.586{\scriptstyle\pm0.101}$ & $0.892{\scriptstyle\pm0.009}$ & $0.927{\scriptstyle\pm0.011}$ & $0.927{\scriptstyle\pm0.023}$ & $0.412{\scriptstyle\pm0.023}$ & $0.475{\scriptstyle\pm0.055}$ & $0.512{\scriptstyle\pm0.100}$ \\
+EWC & $0.395{\scriptstyle\pm0.105}$ & $0.528{\scriptstyle\pm0.047}$ & $0.482{\scriptstyle\pm0.059}$ & $0.891{\scriptstyle\pm0.031}$ & $0.930{\scriptstyle\pm0.018}$ & $0.912{\scriptstyle\pm0.016}$ & $0.365{\scriptstyle\pm0.104}$ & $0.465{\scriptstyle\pm0.030}$ & $0.401{\scriptstyle\pm0.052}$ \\
+RPC & $0.511{\scriptstyle\pm0.073}$ & $0.621{\scriptstyle\pm0.064}$ & $0.494{\scriptstyle\pm0.044}$ & $0.913{\scriptstyle\pm0.017}$ & $0.941{\scriptstyle\pm0.010}$ & $0.916{\scriptstyle\pm0.009}$ & $0.486{\scriptstyle\pm0.066}$ & $0.528{\scriptstyle\pm0.070}$ & $0.420{\scriptstyle\pm0.068}$ \\
+PNN & $0.304{\scriptstyle\pm0.065}$ & $0.498{\scriptstyle\pm0.068}$ & $0.421{\scriptstyle\pm0.035}$ & $0.843{\scriptstyle\pm0.017}$ & $0.891{\scriptstyle\pm0.047}$ & $0.866{\scriptstyle\pm0.017}$ & $0.295{\scriptstyle\pm0.070}$ & $0.406{\scriptstyle\pm0.082}$ & $0.335{\scriptstyle\pm0.027}$ \\
+\midrule
+\multicolumn{10}{l}{\textit{NCCF variants}} \\
+\quad energy only & $0.468$ & $\mathbf{0.680}$ & $0.550$ & $\underline{0.935}$ & $\underline{0.952}$ & $0.941$ & $0.495$ & $\mathbf{0.637}$ & $0.531$ \\
+\quad unaligned & $\underline{0.577}{\scriptstyle\pm0.020}$ & $0.674{\scriptstyle\pm0.019}$ & $\underline{0.613}{\scriptstyle\pm0.035}$ & $\mathbf{0.936}{\scriptstyle\pm0.004}$ & $\mathbf{0.954}{\scriptstyle\pm0.004}$ & $\underline{0.944}{\scriptstyle\pm0.009}$ & $\underline{0.551}{\scriptstyle\pm0.013}$ & $0.611{\scriptstyle\pm0.034}$ & $\underline{0.534}{\scriptstyle\pm0.057}$ \\
+\quad full (ours) & $\mathbf{0.589}{\scriptstyle\pm0.019}$ & $\underline{0.675}{\scriptstyle\pm0.019}$ & $\mathbf{0.628}{\scriptstyle\pm0.019}$ & $\mathbf{0.936}{\scriptstyle\pm0.007}$ & $\mathbf{0.954}{\scriptstyle\pm0.005}$ & $\mathbf{0.945}{\scriptstyle\pm0.010}$ & $\mathbf{0.586}{\scriptstyle\pm0.008}$ & $\underline{0.615}{\scriptstyle\pm0.035}$ & $\mathbf{0.548}{\scriptstyle\pm0.058}$ \\
+\bottomrule\end{tabular}\end{table*}

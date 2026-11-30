@@ -1,0 +1,244 @@
+\section{Preprocessing details}
+\label{app:preprocessing}
+We select pairs of H1 and L1 segments using the detector data-quality metadata
+and the availability of the event catalog. Each 32-second segment keeps the
+original 4096 Hz sampling. For each detector, we apply high-pass filtering at
+20 Hz, whitening with a finite impulse response (FIR) filter, and low-pass
+filtering at 400 Hz. The PSD used for whitening is estimated on the intervals
+$[2,14]$ and $[18,30]$ seconds of the segment. The excluded interval contains
+the one-second clip, so the clip does not contribute to its own PSD estimate.
+
+The delay and the sign of Equation \ref{eq:detector-alignment} maximize the
+absolute normalized overlap of the two whitened waveforms, restricted to the
+35--350 Hz band and to the interval from $-0.3$ to $+0.1$ seconds relative to
+the clip center. The delay satisfies $|\hat d|\leq\lfloor0.01f_s\rfloor$ samples
+and is searched with a step of one sample. The shift uses the available context
+without circular wrapping, and it is applied to the complex CWT of L1 before
+the sum with H1. The same fit is applied to noise clips, where it can reinforce
+noise fluctuations.
+
+The CWT uses the complex Morlet wavelet \texttt{cmor1.5-1.0} on 64
+logarithmically spaced frequencies between 20 and 400 Hz, evaluated with
+precision 12. The log-power map of Equation \ref{eq:combined-spectrogram} is
+cropped to one second, which gives $64\times4096$ inputs at the original time
+resolution. Merger clips are centered on the cataloged event time, and noise
+clips are centered on the midpoint of their segment. The scored region is the
+zero-indexed interval $[1024,3072)$ of the 4096 samples. Since the context
+around the clip is two-sided, this pipeline is suited to offline analysis.
+
+\input{sections/implementation_details}
+
+\section{Update procedure}
+\label{app:update-procedure}
+At every stage $t$, NCCF performs the following steps.
+\begin{enumerate}
+\item Receive the training noise of concept $t$. Update the buffer of the
+replay AE and train this AE on the balanced buffer. Train the RPC AE on current
+noise and on its previous buffer with the reconstruction and anchor losses, and
+then update its buffer. Both buffers contain training noise only.
+\item Compute the per-clip maximum of each score on the reference sets of
+concepts $1,\ldots,t$, using the updated models and the fixed standardization
+statistics.
+\item Store the current and past reference distributions separately. For the
+first concept, use the current noise only. For the subsequent concepts, give the
+two distributions equal weight (Equation \ref{eq:tail}).
+\item Compute the fused scores of the threshold set and of the labeled
+validation set, and keep the two sets separate.
+\item Select the threshold according to the chosen policy, and store it
+together with the references and the models before scoring the test clips.
+\item Score the test clips, flag those with $S_t(x)>\tau_t$, and move to the
+next concept.
+\end{enumerate}
+The noise-only policy uses the 97.5th percentile of the threshold-set scores
+with the \texttt{higher} quantile convention. In a single run, the final
+reference set contains 400 clips and the threshold set contains 600 clips. In
+O4a$\rightarrow$O4b they contain 800 and 1200 clips, respectively. The noise
+references require storage in addition to the memory buffers. The endpoint
+comparisons apply the fusion rule to the two AEs obtained after the last
+concept. The retention comparisons use independently audited models, references, and
+thresholds at all four stages of O4a and O4b and all eight stages of the
+combined scenario.
+
+\section{Additional NCCF results}
+\label{app:nccf-additional}
+\input{sections/nccf_additional_tables}
+\input{sections/ablation_appendix_tables}
+
+\paragraph{Ablation study.}
+\brownrevision{Table \ref{tab:ablation-full} complements the ROC-AUC results in
+Table \ref{tab:ablation} with F1 and AP, with
+controls on uncalibrated scores, and with two additional weights of current
+noise. All the variants reuse the AEs obtained after the last concept, and no
+model is retrained. For each window length, the noise references are computed
+again. Table \ref{tab:fpr-target} reports NCCF with thresholds set to a target
+false-positive rate on the threshold set. In a single run, the threshold set
+contains 600 clips, so one clip above the threshold already corresponds to
+0.17\%. With a target of 0.1\%, the threshold reaches the largest noise scores,
+and no merger is detected.}
+
+\paragraph{Per-seed counts.}
+Table \ref{tab:nccf-counts} reports the true positives (TP) and false positives
+(FP) of NCCF for each seed. The two policies use the same scores and the same
+test clips, so their differences are due to the selected threshold only.
+
+\paragraph{Threshold sensitivity.}
+Table \ref{tab:nccf-threshold} reports F1 for additional threshold policies. All
+the policies except the last one select the threshold without test labels. The
+validation policy finds the exact maximum of validation F1. Selecting one
+threshold per scenario directly on the test labels would raise mean F1 from
+0.589 to 0.634 on O4a, from 0.675 to 0.690 on O4b, and from 0.628 to 0.651 on
+O4a$\rightarrow$O4b. These values are an upper reference for a single threshold
+on the evaluated scores. A valid threshold must be selected on separate
+calibration or validation data. The 97.5th percentile increases F1 on O4a and
+decreases it in the other two scenarios. Selecting one validation threshold per
+concept, which requires knowing the concept of each test clip, gives lower
+scenario averages than the single validation threshold. Choosing a policy after
+inspecting these test results would require a confirmation on new data.
+
+\paragraph{Uncertainty of the alignment gain.}
+The intervals of Table \ref{tab:alignment} are obtained with a bootstrap of
+2000 draws. Each draw resamples groups of clips that share source files,
+separately for noise and mergers, and the same draws are used for the three
+seeds. Models and thresholds are kept fixed, so the intervals describe the
+variability due to the sampled sources. The variability due to retraining and
+threshold selection requires an additional analysis. The intervals are
+unadjusted for multiple comparisons.
+
+\paragraph{Verification of the metrics.}
+We recomputed the confusion counts, precision, recall, F1, ROC-AUC, and AP from
+the saved scores for all 18 combinations of scenario, seed, and threshold
+policy, and for the 48 per-concept entries of the last stage. The recomputed
+values agree with the reported ones to within $10^{-12}$. F1 is computed for
+each seed and then averaged. The calculation preserves groups of tied scores
+and the strict rule $S>\tau$.
+
+\paragraph{Point-adjusted F1.}
+Point adjustment credits an entire labeled anomaly interval when any point of
+the interval is detected, and it can substantially overestimate the performance
+of time-series anomaly detectors \cite{kim2022rigorous}. Our evaluation assigns
+one score to each clip, and each cataloged event corresponds to one positive
+clip. With one point per event, point adjustment has no effect, and the
+point-adjusted F1 equals the F1 reported in this paper for every threshold.
+
+\input{sections/stage_appendix}
+\input{sections/strategy_continual}
+
+\section{Backward transfer analysis}
+\label{app:bwt-analysis}
+For a metric $q$, let $M^{(q,s)}_{t,j}$ denote the performance on concept $j$
+after learning concept $t$ with seed $s$. The test set of each concept is fixed.
+Following \cite{LopezPaz_2017_NIPS}, we define BWT as
+\begin{equation}
+ \mathrm{BWT}^{(q,s)}=\frac{1}{T-1}\sum_{j=1}^{T-1}\left(M^{(q,s)}_{T,j}-M^{(q,s)}_{j,j}\right).
+ \label{eq:final-bwt}
+\end{equation}
+There are four concepts in each single-run scenario and eight in
+O4a$\rightarrow$O4b. The last concept is excluded from the average, since its
+two terms coincide. We compute Equation \ref{eq:final-bwt} for each seed and
+then report the mean and sample standard deviation over seeds 1, 2, and 3. Each
+earlier concept has the same weight, regardless of its number of mergers.
+Table \ref{tab:bwt-main} reports BWT for ROC-AUC, and
+Table \ref{tab:bwt-ap-f1} reports it for AP and F1.
+
+\paragraph{Relation to the other continual metrics.}
+Using the notation of Appendix \ref{app:nccf-stage-audit}, incoming performance
+averages the diagonal of $M$, retention averages the entries below the
+diagonal, and lifelong performance averages both. BWT compares the final
+performance on each earlier concept with the performance obtained when that
+concept was learned. A high lifelong score can therefore coexist with a
+negative BWT, when the final performance falls below a strong initial value. A
+positive BWT can also accompany a lower absolute performance, when the initial
+model was weak. The successive-update convention of pyCLAD aggregates the
+changes after every update. On a complete $T\times T$ matrix, it equals
+$(2/T)\mathrm{BWT}$ by telescoping, so it shrinks the magnitude while preserving
+the ordering for a fixed number of concepts.
+
+\paragraph{Ranking and threshold effects.}
+ROC-AUC and AP summarize the ranking of the clips of a concept, and their BWT
+measures the change of this ranking. AP also depends on the fraction of mergers,
+which is fixed for each concept. F1 BWT measures the combined effect of the
+change of the scores and of the threshold. At every stage, the threshold is
+selected on the labeled validation clips of the concepts learned so far. A
+frozen model can therefore have zero ROC-AUC BWT and nonzero F1 BWT. On
+O4a$\rightarrow$O4b, the frozen model has an F1 BWT of $0.023\pm0.041$. An
+analysis with a fixed threshold would help to separate the two effects.
+
+\paragraph{Observed patterns.}
+RPC has a positive mean ROC-AUC BWT in the three scenarios. On
+O4a$\rightarrow$O4b, its AP and F1 BWT are $0.010\pm0.069$ and $0.001\pm0.069$,
+respectively, which shows that an improved ranking can correspond to smaller
+changes close to the threshold. Enhanced replay has an AP BWT of $0.073\pm0.084$
+and an F1 BWT of $0.100\pm0.104$ on O4a$\rightarrow$O4b. Unaligned fusion has a ROC-AUC BWT of $0.014\pm0.007$,
+$0.010\pm0.002$, and $0.002\pm0.010$ on O4a, O4b, and O4a$\rightarrow$O4b. Its
+F1 BWT is $0.094\pm0.016$, $0.040\pm0.026$, and $0.045\pm0.031$. NCCF has ROC-AUC BWT of $0.012\pm0.009$, $0.009\pm0.003$, and
+$0.002\pm0.012$ in the three scenarios. Its AP BWT is $0.108\pm0.002$,
+$0.014\pm0.029$, and $0.014\pm0.048$, and its F1 BWT is $0.089\pm0.021$,
+$0.053\pm0.047$, and $0.036\pm0.013$. The combined scenario has a small
+positive mean ROC-AUC BWT with greater variation between seeds. Figure
+\ref{fig:nccf-bwt-trajectory} shows how gains and losses on individual concepts
+contribute to these averages. NCCF updates both the AEs and the noise-reference
+distributions, so its ranking changes reflect the complete scoring pipeline.
+F1 additionally includes the effect of stage-specific threshold selection.
+
+\paragraph{Limits of this analysis.}
+The reported standard deviation describes the variation between three seeds,
+and it should be distinguished from a confidence interval over source files or
+observing periods. BWT is an average over the earlier concepts, so an individual
+concept can deteriorate when the mean is positive. A complete analysis of
+forgetting should inspect the trajectory of every concept.
+\input{sections/bwt_main_table}
+\input{sections/bwt_appendix_tables}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/nccf_bwt_trajectory.pdf}
+\caption{NCCF ROC-AUC change from the checkpoint at which each concept was learned, averaged over three seeds. All panels share one color scale. Gray upper-triangle entries denote future concepts without evaluations; diagonal entries are zero by definition. The outlined final-row entries enter BWT, excluding the last concept. Panel annotations report mean BWT and its sample standard deviation across seeds. Dashed lines separate O4a and O4b in the combined scenario.}
+\label{fig:nccf-bwt-trajectory}
+\end{figure*}
+\input{sections/forgetting_forward}
+
+\section{Implementation and reproducibility}
+\label{app:nccf-artifacts}
+This submission package contains the clean manuscript and separate appendix.
+The historical implementation identifiers map to the portable release as follows:
+\begin{itemize}
+\item \path{nccf/scoring.py}: calibrated local evidence and aligned fusion.
+\item \path{nccf/preprocess.py}: checksum-verified public-strain acquisition,
+quality checks, conditioning, detector alignment, and complex CWT construction.
+\item \path{nccf/reproduce.py}: frozen-input initialization, preprocessing,
+component training and stage-wise NCCF scoring in scheduled compute allocations.
+\item \path{nccf/model.py}, \path{nccf/strategies/}, and \path{nccf/continual.py}: the evaluated
+architecture and continual-learning implementations.
+\end{itemize}
+The frozen O4 selections and configuration are in \path{data/} and
+\path{data/config.json}. Existing endpoint exports are in
+\path{results/}; stage matrices, ablations and scalar summaries are
+in \path{results/}. In historical exports, \texttt{aligned} denotes NCCF
+and \texttt{original} denotes unaligned fusion. The accompanying \path{README.md} describes installation, public-data
+preprocessing, and experiment execution.
+
+\paragraph{Recovered continual checkpoints.}
+Experiment \path{20261116_nccf_continual_bwt_04_verified_resume} supplies the
+complete NCCF trajectories. The recovery preserves the original import order
+and random-number initialization in isolated training processes and restores
+the canonical deterministic settings before evaluation. All recovered component
+scores at every stage match the original saved scores exactly. An independent
+scheduled audit recounts 1728 metric records and verifies all 168 aligned
+concept-stage evaluations in nine complete seed matrices. It checks chronological
+training and calibration roles, validation-selected thresholds, and agreement
+with the published endpoint scores and thresholds. The copied audit exports
+and their checksums are recorded in \path{results/NCCF_BWT_AUDIT.json};
+\path{tools/author_bwt.py} and \path{tools/author_forgetting_forward.py} generate the tables.
+Historical recovery operators and their machine-specific verification records
+remain in the original research archive. They are excluded from this portable
+source release; the completed aligned-stage audit receipt and scalar outputs
+are included under \path{results/}.
+The research archive retains all 96 component checkpoint graphs, 18 input
+scalers, and the calibration references and thresholds for all 48 stage states.
+These results extend the retrospective continual evaluation on the existing
+cohorts. Independent confirmation on new observing periods remains future work.
+
+\paragraph{Portable reproduction status.}
+The submission launcher is extracted packaging code. Compilation and small
+synthetic and metadata checks do not establish end-to-end numerical parity.
+A fresh public-strain download, preprocessing, training and scoring run on
+scheduled compute remains to be checked against the supplied scalar evidence.

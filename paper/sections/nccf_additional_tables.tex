@@ -1,0 +1,28 @@
+\begin{table*}[t]\centering\small
+\caption{Per-seed true positives (TP) and false positives (FP) of NCCF on the test set after the last concept. The test set contains 77 mergers and 2000 noise clips for O4a, 89 and 2000 for O4b, and 166 and 4000 for O4a$\rightarrow$O4b.}
+\label{tab:nccf-counts}
+\begin{tabular}{llcccccc}\toprule
+& & \multicolumn{3}{c}{TP} & \multicolumn{3}{c}{FP} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+Scenario & Policy & Seed 1 & Seed 2 & Seed 3 & Seed 1 & Seed 2 & Seed 3 \\\midrule
+O4a & Validation & 37 & 47 & 37 & 13 & 30 & 15 \\
+O4a & Noise-only & 52 & 45 & 54 & 37 & 30 & 44 \\
+O4b & Validation & 64 & 58 & 62 & 43 & 23 & 29 \\
+O4b & Noise-only & 71 & 73 & 73 & 85 & 65 & 77 \\
+O4a$\rightarrow$O4b & Validation & 112 & 98 & 101 & 67 & 51 & 63 \\
+O4a$\rightarrow$O4b & Noise-only & 123 & 121 & 104 & 114 & 97 & 80 \\
+\bottomrule\end{tabular}\par\vspace{1.5em}
+
+\caption{Threshold sensitivity of NCCF on fixed scores (F1, mean $\pm$ sample standard deviation over three seeds). The noise percentiles are computed on the threshold set. The per-concept policy selects one validation threshold for each concept. The last row selects the threshold on test labels and is reported as an upper reference only. The best mean among the valid policies is in bold.}
+\label{tab:nccf-threshold}
+\begin{tabular}{lccc}\toprule
+Threshold policy & O4a & O4b & O4a$\rightarrow$O4b \\\midrule
+Validation F1 (primary) & $0.589\pm0.019$ & $\mathbf{0.675}\pm0.019$ & $\mathbf{0.628}\pm0.019$ \\
+Noise percentile 95 & $0.572\pm0.015$ & $0.486\pm0.011$ & $0.539\pm0.009$ \\
+Noise percentile 97.5 & $\mathbf{0.612}\pm0.018$ & $0.611\pm0.032$ & $0.612\pm0.018$ \\
+Noise percentile 99 & $0.576\pm0.002$ & $0.673\pm0.025$ & $0.600\pm0.052$ \\
+Per-concept validation F1 & $0.555\pm0.023$ & $0.663\pm0.022$ & $0.588\pm0.036$ \\
+\midrule
+Selected on test labels (reference) & $0.634\pm0.007$ & $0.690\pm0.025$ & $0.651\pm0.033$ \\
+\bottomrule\end{tabular}
+\end{table*}

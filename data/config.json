@@ -1,0 +1,1166 @@
+{
+  "version": "o4-selected-buffer25-v1",
+  "runs": [
+    "O4a",
+    "O4b"
+  ],
+  "scenarios": {
+    "within_O4a": [
+      "O4a"
+    ],
+    "within_O4b": [
+      "O4b"
+    ],
+    "O4a_to_O4b": [
+      "O4a",
+      "O4b"
+    ]
+  },
+  "quarter_domains_per_run": 4,
+  "strategies": [
+    "naive",
+    "frozen_base",
+    "cumulative",
+    "replay_only",
+    "replay_enhanced",
+    "moe_adapters",
+    "rpc",
+    "pnn",
+    "ewc"
+  ],
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "split_seed": 42,
+  "tasks": [
+    {
+      "scenario": "within_O4a",
+      "strategy": "naive",
+      "seed": 1,
+      "config": {
+        "name": "naive",
+        "params": {}
+      }
+    },
+    {
+      "scenario": "within_O4a",
+      "strategy": "frozen_base",
+      "seed": 1,
+      "config": {
+        "name": "frozen_base",
+        "params": {
+          "train_first_concept": true
+        }
+      }
+    },
+    {
+      "scenario": "within_O4a",
+      "strategy": "cumulative",
+      "seed": 1,
+      "config": {
+        "name": "cumulative",
+        "params": {}
+      }
+    },
+    {
+      "scenario": "within_O4a",
+      "strategy": "replay_only",
+      "seed": 1,
+      "config": {
+        "name": "replay_only",
+        "params": {
+          "max_size": 1500,
+          "selection_method": "random"
+        }
+      }
+    },
+    {
+      "scenario": "within_O4a",
+      "strategy": "replay_enhanced",
+      "seed": 1,
+      "config": {
+        "name": "replay_enhanced",
+        "params": {
+          "max_size": 1500,
+          "selection_method": "random"
+        }
+      }
+    },
+    {
+      "scenario": "within_O4a",
+      "strategy": "moe_adapters",
+      "seed": 1,
+      "config": {
+        "name": "moe_adapters",
+        "params": {
+          "buffer_size": 1500,
+          "experts_num": 4,
+          "top_k": 2,
+          "adapter_hidden_dim": 64,
+          "adapter_epochs": 5,
+          "adapter_lr": 0.001,
+          "distill_alpha": 0.25,
+          "load_balance_weight": 0.05,
+          "routing_mode": "learned",
+          "router_noise_std": 0.01,
+          "warmup_full_model_first_task": true,
+          "freeze_backbone_after_warmup": true,
+          "freeze_backbone_mode": "all",
+          "threshold_update_mode": "per_concept",
+          "threshold_percentile": null,
+          "seed": 1
+        }
+      }
+    },
+    {
+      "scenario": "within_O4a",
+      "strategy": "rpc",
+      "seed": 1,
+      "config": {
+        "name": "rpc",
+        "params": {
+          "buffer_size": 1500,
+          "rpc_weight": 0.25,
+          "max_concepts": 32,
+          "normalize_latents": true,
+          "seed": 1
+        }
+      }
+    },
+    {
+      "scenario": "within_O4a",
+      "strategy": "pnn",
+      "seed": 1,
+      "config": {
+        "name": "pnn",
+        "params": {
+          "task_free": true,
+          "unknown_concept_policy": "task_free"
+        }
+      }
+    },
+    {
+      "scenario": "within_O4a",
+      "strategy": "ewc",
+      "seed": 1,
+      "config": {
+        "name": "ewc",
+        "params": {
+          "ewc_lambda": 1000.0,
+          "mode": "separate",
+          "decay_factor": 0.9,
+          "keep_importance_data": true
+        }
+      }
+    },
+    {
+      "scenario": "within_O4a",
+      "strategy": "naive",
+      "seed": 2,
+      "config": {
+        "name": "naive",
+        "params": {}
+      }
+    },
+    {
+      "scenario": "within_O4a",
+      "strategy": "frozen_base",
+      "seed": 2,
+      "config": {
+        "name": "frozen_base",
+        "params": {
+          "train_first_concept": true
+        }
+      }
+    },
+    {
+      "scenario": "within_O4a",
+      "strategy": "cumulative",
+      "seed": 2,
+      "config": {
+        "name": "cumulative",
+        "params": {}
+      }
+    },
+    {
+      "scenario": "within_O4a",
+      "strategy": "replay_only",
+      "seed": 2,
+      "config": {
+        "name": "replay_only",
+        "params": {
+          "max_size": 1500,
+          "selection_method": "random"
+        }
+      }
+    },
+    {
+      "scenario": "within_O4a",
+      "strategy": "replay_enhanced",
+      "seed": 2,
+      "config": {
+        "name": "replay_enhanced",
+        "params": {
+          "max_size": 1500,
+          "selection_method": "random"
+        }
+      }
+    },
+    {
+      "scenario": "within_O4a",
+      "strategy": "moe_adapters",
+      "seed": 2,
+      "config": {
+        "name": "moe_adapters",
+        "params": {
+          "buffer_size": 1500,
+          "experts_num": 4,
+          "top_k": 2,
+          "adapter_hidden_dim": 64,
+          "adapter_epochs": 5,
+          "adapter_lr": 0.001,
+          "distill_alpha": 0.25,
+          "load_balance_weight": 0.05,
+          "routing_mode": "learned",
+          "router_noise_std": 0.01,
+          "warmup_full_model_first_task": true,
+          "freeze_backbone_after_warmup": true,
+          "freeze_backbone_mode": "all",
+          "threshold_update_mode": "per_concept",
+          "threshold_percentile": null,
+          "seed": 2
+        }
+      }
+    },
+    {
+      "scenario": "within_O4a",
+      "strategy": "rpc",
+      "seed": 2,
+      "config": {
+        "name": "rpc",
+        "params": {
+          "buffer_size": 1500,
+          "rpc_weight": 0.25,
+          "max_concepts": 32,
+          "normalize_latents": true,
+          "seed": 2
+        }
+      }
+    },
+    {
+      "scenario": "within_O4a",
+      "strategy": "pnn",
+      "seed": 2,
+      "config": {
+        "name": "pnn",
+        "params": {
+          "task_free": true,
+          "unknown_concept_policy": "task_free"
+        }
+      }
+    },
+    {
+      "scenario": "within_O4a",
+      "strategy": "ewc",
+      "seed": 2,
+      "config": {
+        "name": "ewc",
+        "params": {
+          "ewc_lambda": 1000.0,
+          "mode": "separate",
+          "decay_factor": 0.9,
+          "keep_importance_data": true
+        }
+      }
+    },
+    {
+      "scenario": "within_O4a",
+      "strategy": "naive",
+      "seed": 3,
+      "config": {
+        "name": "naive",
+        "params": {}
+      }
+    },
+    {
+      "scenario": "within_O4a",
+      "strategy": "frozen_base",
+      "seed": 3,
+      "config": {
+        "name": "frozen_base",
+        "params": {
+          "train_first_concept": true
+        }
+      }
+    },
+    {
+      "scenario": "within_O4a",
+      "strategy": "cumulative",
+      "seed": 3,
+      "config": {
+        "name": "cumulative",
+        "params": {}
+      }
+    },
+    {
+      "scenario": "within_O4a",
+      "strategy": "replay_only",
+      "seed": 3,
+      "config": {
+        "name": "replay_only",
+        "params": {
+          "max_size": 1500,
+          "selection_method": "random"
+        }
+      }
+    },
+    {
+      "scenario": "within_O4a",
+      "strategy": "replay_enhanced",
+      "seed": 3,
+      "config": {
+        "name": "replay_enhanced",
+        "params": {
+          "max_size": 1500,
+          "selection_method": "random"
+        }
+      }
+    },
+    {
+      "scenario": "within_O4a",
+      "strategy": "moe_adapters",
+      "seed": 3,
+      "config": {
+        "name": "moe_adapters",
+        "params": {
+          "buffer_size": 1500,
+          "experts_num": 4,
+          "top_k": 2,
+          "adapter_hidden_dim": 64,
+          "adapter_epochs": 5,
+          "adapter_lr": 0.001,
+          "distill_alpha": 0.25,
+          "load_balance_weight": 0.05,
+          "routing_mode": "learned",
+          "router_noise_std": 0.01,
+          "warmup_full_model_first_task": true,
+          "freeze_backbone_after_warmup": true,
+          "freeze_backbone_mode": "all",
+          "threshold_update_mode": "per_concept",
+          "threshold_percentile": null,
+          "seed": 3
+        }
+      }
+    },
+    {
+      "scenario": "within_O4a",
+      "strategy": "rpc",
+      "seed": 3,
+      "config": {
+        "name": "rpc",
+        "params": {
+          "buffer_size": 1500,
+          "rpc_weight": 0.25,
+          "max_concepts": 32,
+          "normalize_latents": true,
+          "seed": 3
+        }
+      }
+    },
+    {
+      "scenario": "within_O4a",
+      "strategy": "pnn",
+      "seed": 3,
+      "config": {
+        "name": "pnn",
+        "params": {
+          "task_free": true,
+          "unknown_concept_policy": "task_free"
+        }
+      }
+    },
+    {
+      "scenario": "within_O4a",
+      "strategy": "ewc",
+      "seed": 3,
+      "config": {
+        "name": "ewc",
+        "params": {
+          "ewc_lambda": 1000.0,
+          "mode": "separate",
+          "decay_factor": 0.9,
+          "keep_importance_data": true
+        }
+      }
+    },
+    {
+      "scenario": "within_O4b",
+      "strategy": "naive",
+      "seed": 1,
+      "config": {
+        "name": "naive",
+        "params": {}
+      }
+    },
+    {
+      "scenario": "within_O4b",
+      "strategy": "frozen_base",
+      "seed": 1,
+      "config": {
+        "name": "frozen_base",
+        "params": {
+          "train_first_concept": true
+        }
+      }
+    },
+    {
+      "scenario": "within_O4b",
+      "strategy": "cumulative",
+      "seed": 1,
+      "config": {
+        "name": "cumulative",
+        "params": {}
+      }
+    },
+    {
+      "scenario": "within_O4b",
+      "strategy": "replay_only",
+      "seed": 1,
+      "config": {
+        "name": "replay_only",
+        "params": {
+          "max_size": 1500,
+          "selection_method": "random"
+        }
+      }
+    },
+    {
+      "scenario": "within_O4b",
+      "strategy": "replay_enhanced",
+      "seed": 1,
+      "config": {
+        "name": "replay_enhanced",
+        "params": {
+          "max_size": 1500,
+          "selection_method": "random"
+        }
+      }
+    },
+    {
+      "scenario": "within_O4b",
+      "strategy": "moe_adapters",
+      "seed": 1,
+      "config": {
+        "name": "moe_adapters",
+        "params": {
+          "buffer_size": 1500,
+          "experts_num": 4,
+          "top_k": 2,
+          "adapter_hidden_dim": 64,
+          "adapter_epochs": 5,
+          "adapter_lr": 0.001,
+          "distill_alpha": 0.25,
+          "load_balance_weight": 0.05,
+          "routing_mode": "learned",
+          "router_noise_std": 0.01,
+          "warmup_full_model_first_task": true,
+          "freeze_backbone_after_warmup": true,
+          "freeze_backbone_mode": "all",
+          "threshold_update_mode": "per_concept",
+          "threshold_percentile": null,
+          "seed": 1
+        }
+      }
+    },
+    {
+      "scenario": "within_O4b",
+      "strategy": "rpc",
+      "seed": 1,
+      "config": {
+        "name": "rpc",
+        "params": {
+          "buffer_size": 1500,
+          "rpc_weight": 0.25,
+          "max_concepts": 32,
+          "normalize_latents": true,
+          "seed": 1
+        }
+      }
+    },
+    {
+      "scenario": "within_O4b",
+      "strategy": "pnn",
+      "seed": 1,
+      "config": {
+        "name": "pnn",
+        "params": {
+          "task_free": true,
+          "unknown_concept_policy": "task_free"
+        }
+      }
+    },
+    {
+      "scenario": "within_O4b",
+      "strategy": "ewc",
+      "seed": 1,
+      "config": {
+        "name": "ewc",
+        "params": {
+          "ewc_lambda": 1000.0,
+          "mode": "separate",
+          "decay_factor": 0.9,
+          "keep_importance_data": true
+        }
+      }
+    },
+    {
+      "scenario": "within_O4b",
+      "strategy": "naive",
+      "seed": 2,
+      "config": {
+        "name": "naive",
+        "params": {}
+      }
+    },
+    {
+      "scenario": "within_O4b",
+      "strategy": "frozen_base",
+      "seed": 2,
+      "config": {
+        "name": "frozen_base",
+        "params": {
+          "train_first_concept": true
+        }
+      }
+    },
+    {
+      "scenario": "within_O4b",
+      "strategy": "cumulative",
+      "seed": 2,
+      "config": {
+        "name": "cumulative",
+        "params": {}
+      }
+    },
+    {
+      "scenario": "within_O4b",
+      "strategy": "replay_only",
+      "seed": 2,
+      "config": {
+        "name": "replay_only",
+        "params": {
+          "max_size": 1500,
+          "selection_method": "random"
+        }
+      }
+    },
+    {
+      "scenario": "within_O4b",
+      "strategy": "replay_enhanced",
+      "seed": 2,
+      "config": {
+        "name": "replay_enhanced",
+        "params": {
+          "max_size": 1500,
+          "selection_method": "random"
+        }
+      }
+    },
+    {
+      "scenario": "within_O4b",
+      "strategy": "moe_adapters",
+      "seed": 2,
+      "config": {
+        "name": "moe_adapters",
+        "params": {
+          "buffer_size": 1500,
+          "experts_num": 4,
+          "top_k": 2,
+          "adapter_hidden_dim": 64,
+          "adapter_epochs": 5,
+          "adapter_lr": 0.001,
+          "distill_alpha": 0.25,
+          "load_balance_weight": 0.05,
+          "routing_mode": "learned",
+          "router_noise_std": 0.01,
+          "warmup_full_model_first_task": true,
+          "freeze_backbone_after_warmup": true,
+          "freeze_backbone_mode": "all",
+          "threshold_update_mode": "per_concept",
+          "threshold_percentile": null,
+          "seed": 2
+        }
+      }
+    },
+    {
+      "scenario": "within_O4b",
+      "strategy": "rpc",
+      "seed": 2,
+      "config": {
+        "name": "rpc",
+        "params": {
+          "buffer_size": 1500,
+          "rpc_weight": 0.25,
+          "max_concepts": 32,
+          "normalize_latents": true,
+          "seed": 2
+        }
+      }
+    },
+    {
+      "scenario": "within_O4b",
+      "strategy": "pnn",
+      "seed": 2,
+      "config": {
+        "name": "pnn",
+        "params": {
+          "task_free": true,
+          "unknown_concept_policy": "task_free"
+        }
+      }
+    },
+    {
+      "scenario": "within_O4b",
+      "strategy": "ewc",
+      "seed": 2,
+      "config": {
+        "name": "ewc",
+        "params": {
+          "ewc_lambda": 1000.0,
+          "mode": "separate",
+          "decay_factor": 0.9,
+          "keep_importance_data": true
+        }
+      }
+    },
+    {
+      "scenario": "within_O4b",
+      "strategy": "naive",
+      "seed": 3,
+      "config": {
+        "name": "naive",
+        "params": {}
+      }
+    },
+    {
+      "scenario": "within_O4b",
+      "strategy": "frozen_base",
+      "seed": 3,
+      "config": {
+        "name": "frozen_base",
+        "params": {
+          "train_first_concept": true
+        }
+      }
+    },
+    {
+      "scenario": "within_O4b",
+      "strategy": "cumulative",
+      "seed": 3,
+      "config": {
+        "name": "cumulative",
+        "params": {}
+      }
+    },
+    {
+      "scenario": "within_O4b",
+      "strategy": "replay_only",
+      "seed": 3,
+      "config": {
+        "name": "replay_only",
+        "params": {
+          "max_size": 1500,
+          "selection_method": "random"
+        }
+      }
+    },
+    {
+      "scenario": "within_O4b",
+      "strategy": "replay_enhanced",
+      "seed": 3,
+      "config": {
+        "name": "replay_enhanced",
+        "params": {
+          "max_size": 1500,
+          "selection_method": "random"
+        }
+      }
+    },
+    {
+      "scenario": "within_O4b",
+      "strategy": "moe_adapters",
+      "seed": 3,
+      "config": {
+        "name": "moe_adapters",
+        "params": {
+          "buffer_size": 1500,
+          "experts_num": 4,
+          "top_k": 2,
+          "adapter_hidden_dim": 64,
+          "adapter_epochs": 5,
+          "adapter_lr": 0.001,
+          "distill_alpha": 0.25,
+          "load_balance_weight": 0.05,
+          "routing_mode": "learned",
+          "router_noise_std": 0.01,
+          "warmup_full_model_first_task": true,
+          "freeze_backbone_after_warmup": true,
+          "freeze_backbone_mode": "all",
+          "threshold_update_mode": "per_concept",
+          "threshold_percentile": null,
+          "seed": 3
+        }
+      }
+    },
+    {
+      "scenario": "within_O4b",
+      "strategy": "rpc",
+      "seed": 3,
+      "config": {
+        "name": "rpc",
+        "params": {
+          "buffer_size": 1500,
+          "rpc_weight": 0.25,
+          "max_concepts": 32,
+          "normalize_latents": true,
+          "seed": 3
+        }
+      }
+    },
+    {
+      "scenario": "within_O4b",
+      "strategy": "pnn",
+      "seed": 3,
+      "config": {
+        "name": "pnn",
+        "params": {
+          "task_free": true,
+          "unknown_concept_policy": "task_free"
+        }
+      }
+    },
+    {
+      "scenario": "within_O4b",
+      "strategy": "ewc",
+      "seed": 3,
+      "config": {
+        "name": "ewc",
+        "params": {
+          "ewc_lambda": 1000.0,
+          "mode": "separate",
+          "decay_factor": 0.9,
+          "keep_importance_data": true
+        }
+      }
+    },
+    {
+      "scenario": "O4a_to_O4b",
+      "strategy": "naive",
+      "seed": 1,
+      "config": {
+        "name": "naive",
+        "params": {}
+      }
+    },
+    {
+      "scenario": "O4a_to_O4b",
+      "strategy": "frozen_base",
+      "seed": 1,
+      "config": {
+        "name": "frozen_base",
+        "params": {
+          "train_first_concept": true
+        }
+      }
+    },
+    {
+      "scenario": "O4a_to_O4b",
+      "strategy": "cumulative",
+      "seed": 1,
+      "config": {
+        "name": "cumulative",
+        "params": {}
+      }
+    },
+    {
+      "scenario": "O4a_to_O4b",
+      "strategy": "replay_only",
+      "seed": 1,
+      "config": {
+        "name": "replay_only",
+        "params": {
+          "max_size": 3000,
+          "selection_method": "random"
+        }
+      }
+    },
+    {
+      "scenario": "O4a_to_O4b",
+      "strategy": "replay_enhanced",
+      "seed": 1,
+      "config": {
+        "name": "replay_enhanced",
+        "params": {
+          "max_size": 3000,
+          "selection_method": "random"
+        }
+      }
+    },
+    {
+      "scenario": "O4a_to_O4b",
+      "strategy": "moe_adapters",
+      "seed": 1,
+      "config": {
+        "name": "moe_adapters",
+        "params": {
+          "buffer_size": 3000,
+          "experts_num": 4,
+          "top_k": 2,
+          "adapter_hidden_dim": 64,
+          "adapter_epochs": 5,
+          "adapter_lr": 0.001,
+          "distill_alpha": 0.25,
+          "load_balance_weight": 0.05,
+          "routing_mode": "learned",
+          "router_noise_std": 0.01,
+          "warmup_full_model_first_task": true,
+          "freeze_backbone_after_warmup": true,
+          "freeze_backbone_mode": "all",
+          "threshold_update_mode": "per_concept",
+          "threshold_percentile": null,
+          "seed": 1
+        }
+      }
+    },
+    {
+      "scenario": "O4a_to_O4b",
+      "strategy": "rpc",
+      "seed": 1,
+      "config": {
+        "name": "rpc",
+        "params": {
+          "buffer_size": 3000,
+          "rpc_weight": 0.25,
+          "max_concepts": 32,
+          "normalize_latents": true,
+          "seed": 1
+        }
+      }
+    },
+    {
+      "scenario": "O4a_to_O4b",
+      "strategy": "pnn",
+      "seed": 1,
+      "config": {
+        "name": "pnn",
+        "params": {
+          "task_free": true,
+          "unknown_concept_policy": "task_free"
+        }
+      }
+    },
+    {
+      "scenario": "O4a_to_O4b",
+      "strategy": "ewc",
+      "seed": 1,
+      "config": {
+        "name": "ewc",
+        "params": {
+          "ewc_lambda": 1000.0,
+          "mode": "separate",
+          "decay_factor": 0.9,
+          "keep_importance_data": true
+        }
+      }
+    },
+    {
+      "scenario": "O4a_to_O4b",
+      "strategy": "naive",
+      "seed": 2,
+      "config": {
+        "name": "naive",
+        "params": {}
+      }
+    },
+    {
+      "scenario": "O4a_to_O4b",
+      "strategy": "frozen_base",
+      "seed": 2,
+      "config": {
+        "name": "frozen_base",
+        "params": {
+          "train_first_concept": true
+        }
+      }
+    },
+    {
+      "scenario": "O4a_to_O4b",
+      "strategy": "cumulative",
+      "seed": 2,
+      "config": {
+        "name": "cumulative",
+        "params": {}
+      }
+    },
+    {
+      "scenario": "O4a_to_O4b",
+      "strategy": "replay_only",
+      "seed": 2,
+      "config": {
+        "name": "replay_only",
+        "params": {
+          "max_size": 3000,
+          "selection_method": "random"
+        }
+      }
+    },
+    {
+      "scenario": "O4a_to_O4b",
+      "strategy": "replay_enhanced",
+      "seed": 2,
+      "config": {
+        "name": "replay_enhanced",
+        "params": {
+          "max_size": 3000,
+          "selection_method": "random"
+        }
+      }
+    },
+    {
+      "scenario": "O4a_to_O4b",
+      "strategy": "moe_adapters",
+      "seed": 2,
+      "config": {
+        "name": "moe_adapters",
+        "params": {
+          "buffer_size": 3000,
+          "experts_num": 4,
+          "top_k": 2,
+          "adapter_hidden_dim": 64,
+          "adapter_epochs": 5,
+          "adapter_lr": 0.001,
+          "distill_alpha": 0.25,
+          "load_balance_weight": 0.05,
+          "routing_mode": "learned",
+          "router_noise_std": 0.01,
+          "warmup_full_model_first_task": true,
+          "freeze_backbone_after_warmup": true,
+          "freeze_backbone_mode": "all",
+          "threshold_update_mode": "per_concept",
+          "threshold_percentile": null,
+          "seed": 2
+        }
+      }
+    },
+    {
+      "scenario": "O4a_to_O4b",
+      "strategy": "rpc",
+      "seed": 2,
+      "config": {
+        "name": "rpc",
+        "params": {
+          "buffer_size": 3000,
+          "rpc_weight": 0.25,
+          "max_concepts": 32,
+          "normalize_latents": true,
+          "seed": 2
+        }
+      }
+    },
+    {
+      "scenario": "O4a_to_O4b",
+      "strategy": "pnn",
+      "seed": 2,
+      "config": {
+        "name": "pnn",
+        "params": {
+          "task_free": true,
+          "unknown_concept_policy": "task_free"
+        }
+      }
+    },
+    {
+      "scenario": "O4a_to_O4b",
+      "strategy": "ewc",
+      "seed": 2,
+      "config": {
+        "name": "ewc",
+        "params": {
+          "ewc_lambda": 1000.0,
+          "mode": "separate",
+          "decay_factor": 0.9,
+          "keep_importance_data": true
+        }
+      }
+    },
+    {
+      "scenario": "O4a_to_O4b",
+      "strategy": "naive",
+      "seed": 3,
+      "config": {
+        "name": "naive",
+        "params": {}
+      }
+    },
+    {
+      "scenario": "O4a_to_O4b",
+      "strategy": "frozen_base",
+      "seed": 3,
+      "config": {
+        "name": "frozen_base",
+        "params": {
+          "train_first_concept": true
+        }
+      }
+    },
+    {
+      "scenario": "O4a_to_O4b",
+      "strategy": "cumulative",
+      "seed": 3,
+      "config": {
+        "name": "cumulative",
+        "params": {}
+      }
+    },
+    {
+      "scenario": "O4a_to_O4b",
+      "strategy": "replay_only",
+      "seed": 3,
+      "config": {
+        "name": "replay_only",
+        "params": {
+          "max_size": 3000,
+          "selection_method": "random"
+        }
+      }
+    },
+    {
+      "scenario": "O4a_to_O4b",
+      "strategy": "replay_enhanced",
+      "seed": 3,
+      "config": {
+        "name": "replay_enhanced",
+        "params": {
+          "max_size": 3000,
+          "selection_method": "random"
+        }
+      }
+    },
+    {
+      "scenario": "O4a_to_O4b",
+      "strategy": "moe_adapters",
+      "seed": 3,
+      "config": {
+        "name": "moe_adapters",
+        "params": {
+          "buffer_size": 3000,
+          "experts_num": 4,
+          "top_k": 2,
+          "adapter_hidden_dim": 64,
+          "adapter_epochs": 5,
+          "adapter_lr": 0.001,
+          "distill_alpha": 0.25,
+          "load_balance_weight": 0.05,
+          "routing_mode": "learned",
+          "router_noise_std": 0.01,
+          "warmup_full_model_first_task": true,
+          "freeze_backbone_after_warmup": true,
+          "freeze_backbone_mode": "all",
+          "threshold_update_mode": "per_concept",
+          "threshold_percentile": null,
+          "seed": 3
+        }
+      }
+    },
+    {
+      "scenario": "O4a_to_O4b",
+      "strategy": "rpc",
+      "seed": 3,
+      "config": {
+        "name": "rpc",
+        "params": {
+          "buffer_size": 3000,
+          "rpc_weight": 0.25,
+          "max_concepts": 32,
+          "normalize_latents": true,
+          "seed": 3
+        }
+      }
+    },
+    {
+      "scenario": "O4a_to_O4b",
+      "strategy": "pnn",
+      "seed": 3,
+      "config": {
+        "name": "pnn",
+        "params": {
+          "task_free": true,
+          "unknown_concept_policy": "task_free"
+        }
+      }
+    },
+    {
+      "scenario": "O4a_to_O4b",
+      "strategy": "ewc",
+      "seed": 3,
+      "config": {
+        "name": "ewc",
+        "params": {
+          "ewc_lambda": 1000.0,
+          "mode": "separate",
+          "decay_factor": 0.9,
+          "keep_importance_data": true
+        }
+      }
+    }
+  ],
+  "representation": "fitted_sum",
+  "primary_score": "localized",
+  "secondary_score": "full_mse",
+  "input_shape": [
+    64,
+    4096
+  ],
+  "roles_noise_per_run": {
+    "fit": 6000,
+    "cal": 1000,
+    "val": 1000,
+    "test": 2000
+  },
+  "thresholds": [
+    "validation_f1",
+    "first_stage_f1",
+    "noise_quantile"
+  ],
+  "buffer_capacity_by_scenario": {
+    "within_O4a": 1500,
+    "within_O4b": 1500,
+    "O4a_to_O4b": 3000
+  },
+  "model": {
+    "epochs": 20,
+    "batch_size": 16,
+    "lr": 0.001
+  },
+  "sample_rate_hz": 4096,
+  "frequency_rows": 64,
+  "wavelet": "cmor1.5-1.0",
+  "cwt_precision": 12,
+  "required_flags": [
+    "DATA",
+    "CBC_CAT1",
+    "NO_CBC_HW_INJ",
+    "NO_BURST_HW_INJ",
+    "NO_DETCHAR_HW_INJ",
+    "NO_STOCH_HW_INJ"
+  ],
+  "catalogs": {
+    "O3a": "GWTC-2.1-confident",
+    "O3b": "GWTC-3-confident",
+    "O4a": "GWTC-4.0",
+    "O4b": "GWTC-5.0"
+  },
+  "scientific_scope": "offline catalog-centered chronological domains; previous O4b results selected fitted_sum; no pristine confirmation/FAR claim"
+}

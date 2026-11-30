@@ -1,0 +1,19 @@
+\begin{table*}[t]\centering\small\setlength{\tabcolsep}{3pt}
+\caption{Backward transfer (BWT) of AP and F1, mean $\pm$ sample standard deviation over three seeds. F1 uses the validation threshold selected at each stage. The concepts and test sets are the same as in Table \ref{tab:bwt-main}. The best mean in each column is in bold. NCCF uses its verified aligned checkpoint trajectory.}
+\label{tab:bwt-ap-f1}
+\begin{tabular}{lcccccc}\toprule
+& \multicolumn{2}{c}{O4a} & \multicolumn{2}{c}{O4b} & \multicolumn{2}{c}{O4a$\rightarrow$O4b} \\
+Method & AP BWT & F1 BWT & AP BWT & F1 BWT & AP BWT & F1 BWT \\\midrule
+Naive & $+0.067{\scriptstyle\pm0.101}$ & $+0.052{\scriptstyle\pm0.010}$ & $-0.004{\scriptstyle\pm0.098}$ & $-0.014{\scriptstyle\pm0.115}$ & $-0.032{\scriptstyle\pm0.087}$ & $-0.016{\scriptstyle\pm0.076}$ \\
+Frozen base & $0.000{\scriptstyle\pm0.000}$ & $+0.018{\scriptstyle\pm0.030}$ & $0.000{\scriptstyle\pm0.000}$ & $-0.015{\scriptstyle\pm0.032}$ & $0.000{\scriptstyle\pm0.000}$ & $+0.023{\scriptstyle\pm0.041}$ \\
+Cumulative & $\mathbf{+0.143}{\scriptstyle\pm0.050}$ & $\mathbf{+0.122}{\scriptstyle\pm0.041}$ & $+0.031{\scriptstyle\pm0.033}$ & $+0.063{\scriptstyle\pm0.091}$ & $+0.054{\scriptstyle\pm0.037}$ & $+0.054{\scriptstyle\pm0.055}$ \\
+Replay & $+0.097{\scriptstyle\pm0.058}$ & $+0.100{\scriptstyle\pm0.071}$ & $+0.023{\scriptstyle\pm0.091}$ & $-0.001{\scriptstyle\pm0.065}$ & $-0.017{\scriptstyle\pm0.152}$ & $-0.001{\scriptstyle\pm0.083}$ \\
+Enhanced replay & $+0.038{\scriptstyle\pm0.034}$ & $+0.066{\scriptstyle\pm0.060}$ & $+0.033{\scriptstyle\pm0.053}$ & $+0.036{\scriptstyle\pm0.093}$ & $\mathbf{+0.073}{\scriptstyle\pm0.084}$ & $\mathbf{+0.100}{\scriptstyle\pm0.104}$ \\
+EWC & $+0.017{\scriptstyle\pm0.062}$ & $+0.033{\scriptstyle\pm0.038}$ & $+0.012{\scriptstyle\pm0.049}$ & $-0.010{\scriptstyle\pm0.078}$ & $+0.015{\scriptstyle\pm0.046}$ & $+0.047{\scriptstyle\pm0.039}$ \\
+RPC & $+0.109{\scriptstyle\pm0.073}$ & $+0.104{\scriptstyle\pm0.015}$ & $\mathbf{+0.091}{\scriptstyle\pm0.095}$ & $\mathbf{+0.106}{\scriptstyle\pm0.081}$ & $+0.010{\scriptstyle\pm0.069}$ & $+0.001{\scriptstyle\pm0.069}$ \\
+% MoE adapters & $+0.034{\scriptstyle\pm0.060}$ & $+0.059{\scriptstyle\pm0.039}$ & $0.000{\scriptstyle\pm0.000}$ & $-0.032{\scriptstyle\pm0.050}$ & $-0.064{\scriptstyle\pm0.144}$ & $-0.074{\scriptstyle\pm0.170}$ \\
+PNN & $-0.007{\scriptstyle\pm0.017}$ & $-0.015{\scriptstyle\pm0.064}$ & $-0.037{\scriptstyle\pm0.066}$ & $-0.044{\scriptstyle\pm0.086}$ & $+0.003{\scriptstyle\pm0.040}$ & $+0.053{\scriptstyle\pm0.051}$ \\
+\midrule
+NCCF (unaligned) & $+0.110{\scriptstyle\pm0.019}$ & $+0.094{\scriptstyle\pm0.016}$ & $+0.019{\scriptstyle\pm0.025}$ & $+0.040{\scriptstyle\pm0.026}$ & $+0.016{\scriptstyle\pm0.032}$ & $+0.045{\scriptstyle\pm0.031}$ \\
+NCCF (full) & $+0.108{\scriptstyle\pm0.002}$ & $+0.089{\scriptstyle\pm0.021}$ & $+0.014{\scriptstyle\pm0.029}$ & $+0.053{\scriptstyle\pm0.047}$ & $+0.014{\scriptstyle\pm0.048}$ & $+0.036{\scriptstyle\pm0.013}$ \\
+\bottomrule\end{tabular}\end{table*}

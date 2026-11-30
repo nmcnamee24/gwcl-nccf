@@ -1,0 +1,25 @@
+{
+  "status": "passed",
+  "source_commit": "9d8ba35f64548e03b60f2edcad608eb8cd1fe3f9",
+  "source_capsule_sha256": "c5b6f5ee3b9f2e0f74b0e148daa7c39cbc3bd763b25d444231a49ece71432563",
+  "audit_source_sha256": "2e9438af3f5becb4b01b19a89bb53071122e4988d86f7c584624e88d45963146",
+  "job": "63949",
+  "metrics_independently_recounted": 1728,
+  "aligned_matrix_entries": 168,
+  "complete_seed_matrices": 9,
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "exact_parent_component_score_replay": true,
+  "published_endpoint_scores_and_cutoffs_identical": true,
+  "chronological_noise_and_validation_roles_verified": true,
+  "all_writer_aggregates_reproduced": true,
+  "outputs_sha256": {
+    "nccf_aligned_stage_cells.csv": "6326353b4eeae924f2a9f9af534dc9a1f6e06b2667d9ea07d3710221169e26d4",
+    "nccf_continual_per_seed.csv": "17cec68deb66da916b3feac2f43e05d0e533c3a84437690ea2290db2b0b359c6",
+    "nccf_continual_summary.csv": "e70155f4d8bfcd2df5a2769d3fa5a39522220170c2d4708b98bd913956f2abce"
+  },
+  "input_hashes_sha256": "e31cb0f88dfdda1e8e64b07759b77278d959773f9e3df23e81a426e21e56a5ce"
+}

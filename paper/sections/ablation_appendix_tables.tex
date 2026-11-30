@@ -1,0 +1,52 @@
+\begin{table*}[t]\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Complete ablation of NCCF after the last concept (validation policy, mean $\pm$ sample standard deviation over three seeds). E, R, and A denote the energy score, the replay AE, and the RPC AE. The best mean in each column is in bold.}
+\label{tab:ablation-full}
+\begin{tabular}{lcccccc}\toprule
+& \multicolumn{3}{c}{F1} & \multicolumn{3}{c}{AP} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Variant & O4a & O4b & O4a$\rightarrow$O4b & O4a & O4b & O4a$\rightarrow$O4b \\\midrule
+\multicolumn{7}{l}{\textit{Scores used (calibrated)}} \\
+\quad Energy (E) & $0.468$ & $0.680$ & $0.550$ & $0.495$ & $0.637$ & $0.531$ \\
+\quad Replay AE (R) & $0.520{\scriptstyle\pm0.041}$ & $0.569{\scriptstyle\pm0.108}$ & $0.541{\scriptstyle\pm0.123}$ & $0.465{\scriptstyle\pm0.034}$ & $0.505{\scriptstyle\pm0.105}$ & $0.474{\scriptstyle\pm0.170}$ \\
+\quad RPC AE (A) & $0.512{\scriptstyle\pm0.070}$ & $0.624{\scriptstyle\pm0.069}$ & $0.488{\scriptstyle\pm0.046}$ & $0.464{\scriptstyle\pm0.058}$ & $0.545{\scriptstyle\pm0.090}$ & $0.427{\scriptstyle\pm0.078}$ \\
+\quad E + R & $0.570{\scriptstyle\pm0.083}$ & $0.659{\scriptstyle\pm0.067}$ & $0.627{\scriptstyle\pm0.100}$ & $0.569{\scriptstyle\pm0.025}$ & $0.612{\scriptstyle\pm0.044}$ & $0.551{\scriptstyle\pm0.096}$ \\
+\quad E + A & $0.591{\scriptstyle\pm0.028}$ & $0.697{\scriptstyle\pm0.014}$ & $0.602{\scriptstyle\pm0.043}$ & $0.574{\scriptstyle\pm0.026}$ & $0.626{\scriptstyle\pm0.032}$ & $0.536{\scriptstyle\pm0.054}$ \\
+\quad R + A & $0.530{\scriptstyle\pm0.019}$ & $0.585{\scriptstyle\pm0.071}$ & $0.572{\scriptstyle\pm0.062}$ & $0.534{\scriptstyle\pm0.016}$ & $0.565{\scriptstyle\pm0.072}$ & $0.510{\scriptstyle\pm0.070}$ \\
+\midrule
+\multicolumn{7}{l}{\textit{Calibration (three scores)}} \\
+\quad None (raw scores) & $0.517{\scriptstyle\pm0.055}$ & $\mathbf{0.698}{\scriptstyle\pm0.013}$ & $0.554{\scriptstyle\pm0.017}$ & $0.512{\scriptstyle\pm0.005}$ & $0.612{\scriptstyle\pm0.013}$ & $0.495{\scriptstyle\pm0.053}$ \\
+\quad z-score & $0.564{\scriptstyle\pm0.005}$ & $0.644{\scriptstyle\pm0.031}$ & $0.576{\scriptstyle\pm0.092}$ & $0.556{\scriptstyle\pm0.024}$ & $0.593{\scriptstyle\pm0.027}$ & $0.497{\scriptstyle\pm0.098}$ \\
+\quad Past noise only & $0.589{\scriptstyle\pm0.022}$ & $0.669{\scriptstyle\pm0.030}$ & $0.640{\scriptstyle\pm0.032}$ & $0.595{\scriptstyle\pm0.012}$ & $0.613{\scriptstyle\pm0.040}$ & $0.545{\scriptstyle\pm0.062}$ \\
+\quad Current noise only & $\mathbf{0.599}{\scriptstyle\pm0.042}$ & $0.667{\scriptstyle\pm0.024}$ & $0.631{\scriptstyle\pm0.035}$ & $0.575{\scriptstyle\pm0.011}$ & $0.635{\scriptstyle\pm0.036}$ & $\mathbf{0.567}{\scriptstyle\pm0.068}$ \\
+\midrule
+\multicolumn{7}{l}{\textit{Window length}} \\
+\quad 25 ms & $0.593{\scriptstyle\pm0.016}$ & $0.673{\scriptstyle\pm0.037}$ & $\mathbf{0.644}{\scriptstyle\pm0.036}$ & $\mathbf{0.598}{\scriptstyle\pm0.017}$ & $\mathbf{0.638}{\scriptstyle\pm0.032}$ & $0.564{\scriptstyle\pm0.056}$ \\
+\quad 100 ms & $0.536{\scriptstyle\pm0.015}$ & $0.619{\scriptstyle\pm0.011}$ & $0.586{\scriptstyle\pm0.035}$ & $0.514{\scriptstyle\pm0.019}$ & $0.580{\scriptstyle\pm0.037}$ & $0.506{\scriptstyle\pm0.053}$ \\
+\quad 200 ms & $0.471{\scriptstyle\pm0.017}$ & $0.614{\scriptstyle\pm0.026}$ & $0.529{\scriptstyle\pm0.055}$ & $0.441{\scriptstyle\pm0.030}$ & $0.547{\scriptstyle\pm0.030}$ & $0.463{\scriptstyle\pm0.041}$ \\
+\midrule
+\multicolumn{7}{l}{\textit{Uncalibrated controls}} \\
+\quad Energy, raw & $0.472$ & $0.680$ & $0.553$ & $0.497{\scriptstyle\pm0.000}$ & $0.614$ & $0.520$ \\
+\quad Replay AE, raw & $0.506{\scriptstyle\pm0.033}$ & $0.567{\scriptstyle\pm0.098}$ & $0.534{\scriptstyle\pm0.119}$ & $0.479{\scriptstyle\pm0.038}$ & $0.495{\scriptstyle\pm0.099}$ & $0.462{\scriptstyle\pm0.158}$ \\
+\quad RPC AE, raw & $0.511{\scriptstyle\pm0.073}$ & $0.621{\scriptstyle\pm0.064}$ & $0.494{\scriptstyle\pm0.044}$ & $0.486{\scriptstyle\pm0.066}$ & $0.528{\scriptstyle\pm0.070}$ & $0.420{\scriptstyle\pm0.068}$ \\
+\quad R + A, raw, aligned & $0.552{\scriptstyle\pm0.004}$ & $0.615{\scriptstyle\pm0.061}$ & $0.516{\scriptstyle\pm0.096}$ & $0.513{\scriptstyle\pm0.011}$ & $0.543{\scriptstyle\pm0.062}$ & $0.431{\scriptstyle\pm0.134}$ \\
+\quad R + A, raw, unaligned & $0.548{\scriptstyle\pm0.002}$ & $0.602{\scriptstyle\pm0.066}$ & $0.512{\scriptstyle\pm0.100}$ & $0.506{\scriptstyle\pm0.013}$ & $0.538{\scriptstyle\pm0.065}$ & $0.429{\scriptstyle\pm0.133}$ \\
+\midrule
+\multicolumn{7}{l}{\textit{Weight of current noise}} \\
+\quad 0.25 & $0.587{\scriptstyle\pm0.026}$ & $0.667{\scriptstyle\pm0.030}$ & $0.641{\scriptstyle\pm0.029}$ & $0.588{\scriptstyle\pm0.007}$ & $0.615{\scriptstyle\pm0.036}$ & $0.547{\scriptstyle\pm0.060}$ \\
+\quad 0.75 & $0.584{\scriptstyle\pm0.020}$ & $0.680{\scriptstyle\pm0.006}$ & $0.618{\scriptstyle\pm0.046}$ & $0.582{\scriptstyle\pm0.008}$ & $0.617{\scriptstyle\pm0.033}$ & $0.549{\scriptstyle\pm0.057}$ \\
+\midrule
+NCCF (full) & $0.589{\scriptstyle\pm0.019}$ & $0.675{\scriptstyle\pm0.019}$ & $0.628{\scriptstyle\pm0.019}$ & $0.586{\scriptstyle\pm0.008}$ & $0.615{\scriptstyle\pm0.035}$ & $0.548{\scriptstyle\pm0.058}$ \\
+\bottomrule\end{tabular}\par\vspace{1.5em}
+
+\caption{NCCF with thresholds set to a target false-positive rate on the threshold set. The last column is the false-positive rate measured on the test noise clips.}
+\label{tab:fpr-target}
+\begin{tabular}{llccc}\toprule
+Scenario & Target & Recall & Precision & Test false-positive rate \\\midrule
+O4a & 1\% & $0.528\pm0.033$ & $0.639\pm0.017$ & 1.15\% \\
+O4b & 1\% & $0.712\pm0.069$ & $0.631\pm0.032$ & 1.87\% \\
+O4a$\rightarrow$O4b & 1\% & $0.592\pm0.099$ & $0.627\pm0.036$ & 1.48\% \\
+O4a & 0.1\% & $0.000\pm0.000$ & $0.000\pm0.000$ & 0.00\% \\
+O4b & 0.1\% & $0.000\pm0.000$ & $0.000\pm0.000$ & 0.00\% \\
+O4a$\rightarrow$O4b & 0.1\% & $0.000\pm0.000$ & $0.000\pm0.000$ & 0.05\% \\
+\bottomrule\end{tabular}
+\end{table*}

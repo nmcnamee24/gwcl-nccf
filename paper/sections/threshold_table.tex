@@ -1,0 +1,13 @@
+\begin{table}[t]\centering\footnotesize\setlength{\tabcolsep}{3.2pt}
+\caption{NCCF under the two threshold policies. The validation policy maximizes F1 on labeled validation clips. The noise-only policy uses the 97.5th percentile of noise scores. The higher mean F1 in each scenario is in bold.}
+\label{tab:threshold-policies}
+\begin{tabular}{llccc}\toprule
+Scenario & Policy & Precision & Recall & F1 \\\midrule
+\multirow{2}{*}{O4a} & Validation & $0.687{\scriptstyle\pm0.068}$ & $0.524{\scriptstyle\pm0.075}$ & $0.589{\scriptstyle\pm0.019}$ \\
+ & Noise-only & $0.578{\scriptstyle\pm0.025}$ & $0.654{\scriptstyle\pm0.061}$ & $\mathbf{0.612}{\scriptstyle\pm0.018}$ \\\midrule
+\multirow{2}{*}{O4b} & Validation & $0.665{\scriptstyle\pm0.061}$ & $0.689{\scriptstyle\pm0.034}$ & $\mathbf{0.675}{\scriptstyle\pm0.019}$ \\
+ & Noise-only & $0.490{\scriptstyle\pm0.037}$ & $0.813{\scriptstyle\pm0.013}$ & $0.611{\scriptstyle\pm0.032}$ \\\midrule
+\multirow{2}{*}{O4a$\rightarrow$O4b} & Validation & $0.633{\scriptstyle\pm0.022}$ & $0.624{\scriptstyle\pm0.044}$ & $\mathbf{0.628}{\scriptstyle\pm0.019}$ \\
+ & Noise-only & $0.546{\scriptstyle\pm0.024}$ & $0.699{\scriptstyle\pm0.063}$ & $0.612{\scriptstyle\pm0.018}$ \\
+\bottomrule\end{tabular}
+\end{table}

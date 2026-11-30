@@ -1,0 +1,12 @@
+\begin{table}[t]\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
+\caption{Contribution of temporal alignment (F1, validation policy). The shifted control moves the two AE traces in time before averaging. Gain is the difference between NCCF and unaligned fusion, with its 95\% bootstrap interval over source files. The best mean in each column is in bold.}
+\label{tab:alignment}
+\begin{tabular}{lccc}\toprule
+Variant & O4a & O4b & O4a$\rightarrow$O4b \\\midrule
+Shifted control & $0.464{\scriptstyle\pm0.021}$ & $0.655{\scriptstyle\pm0.017}$ & $0.559{\scriptstyle\pm0.019}$ \\
+NCCF (unaligned) & $0.577{\scriptstyle\pm0.020}$ & $0.674{\scriptstyle\pm0.019}$ & $0.613{\scriptstyle\pm0.035}$ \\
+NCCF (full) & $\mathbf{0.589}{\scriptstyle\pm0.019}$ & $\mathbf{0.675}{\scriptstyle\pm0.019}$ & $\mathbf{0.628}{\scriptstyle\pm0.019}$ \\\midrule
+Gain & $+0.012$ & $+0.001$ & $+0.014$ \\
+95\% interval & ${\scriptstyle[-0.024,\,0.042]}$ & ${\scriptstyle[-0.021,\,0.027]}$ & ${\scriptstyle[0.001,\,0.029]}$ \\
+\bottomrule\end{tabular}
+\end{table}

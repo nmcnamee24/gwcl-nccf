@@ -1,0 +1,14 @@
+--extra-index-url https://download.pytorch.org/whl/cu118
+# Direct dependencies pinned from the evaluated Linux HPC environment.
+numpy==2.4.6
+scipy==1.17.1
+torch==2.7.1+cu118
+pytorch-lightning==2.6.6
+scikit-learn==1.9.0
+h5py==3.16.0
+PyWavelets==1.9.0
+gwpy==4.1.0
+requests==2.34.2
+matplotlib==3.11.2
+pytest==9.1.1
+pillow==13.0.0

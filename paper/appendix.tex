@@ -1,0 +1,13 @@
+\input{sections/document_preamble}
+\externaldocument[][nocite]{crossrefs/main_labels}[main.pdf]
+\begin{document}
+\maketitle
+\begin{center}\large Supplementary material\end{center}
+\appendix
+\input{sections/appendix_content}
+\clearpage
+{\small
+\bibliographystyle{ieeenat_fullname}
+\bibliography{references_nccf,references_continual_cvpr}
+}
+\end{document}

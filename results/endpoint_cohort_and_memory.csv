@@ -1,0 +1,10 @@
+﻿scenario,seed,root,mergers,noise,calibration_A,calibration_B,conditional_reference_bytes
+within_O4a,1,research-archive/20261116_nccf_local_pilot_03,77,2000,400,600,1262157
+within_O4b,1,research-archive/20261116_nccf_local_pilot_03,89,2000,400,600,1243793
+O4a_to_O4b,1,research-archive/20261116_nccf_local_pilot_04,166,4000,800,1200,2528494
+within_O4a,2,research-archive/20261116_nccf_local_pilot_05,77,2000,400,600,1248862
+within_O4b,2,research-archive/20261116_nccf_local_pilot_05,89,2000,400,600,1244619
+O4a_to_O4b,2,research-archive/20261116_nccf_local_pilot_05,166,4000,800,1200,2517433
+within_O4a,3,research-archive/20261116_nccf_local_pilot_06,77,2000,400,600,1250372
+within_O4b,3,research-archive/20261116_nccf_local_pilot_06,89,2000,400,600,1247760
+O4a_to_O4b,3,research-archive/20261116_nccf_local_pilot_06,166,4000,800,1200,2513195

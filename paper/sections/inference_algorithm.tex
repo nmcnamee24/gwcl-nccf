@@ -1,0 +1,17 @@
+\begin{algorithm}[t]
+\caption{NCCF scoring of one clip at stage $t$.}
+\label{alg:nccf-inference}
+\small
+\begin{algorithmic}[1]
+\REQUIRE H1 and L1 strain; autoencoders $g_{\mathrm R}$ and $g_{\mathrm A}$; current and past noise references; threshold $\tau_t$
+\STATE Whiten each detector and compute its wavelet transform
+\STATE Align L1 to H1 (Equation \ref{eq:detector-alignment}) and build the spectrogram $x$ (Equation \ref{eq:combined-spectrogram})
+\STATE $q_{\mathrm E}\leftarrow x^2$,\; $q_{\mathrm R}\leftarrow(x-g_{\mathrm R}(x))^2$,\; $q_{\mathrm A}\leftarrow(x-g_{\mathrm A}(x))^2$
+\FOR{each score $k\in\{\mathrm E,\mathrm R,\mathrm A\}$ and each window $\ell$}
+\STATE $r_k(\ell)\leftarrow$ mean of $q_k$ over window $\ell$ (Equation \ref{eq:local-score})
+\STATE $e_k(\ell)\leftarrow$ calibrated evidence of $r_k(\ell)$ (Equation \ref{eq:evidence})
+\ENDFOR
+\STATE $S\leftarrow\max_\ell \frac13\left[e_{\mathrm E}(\ell)+e_{\mathrm R}(\ell)+e_{\mathrm A}(\ell)\right]$
+\RETURN score $S$ and decision $\mathbf 1[S>\tau_t]$
+\end{algorithmic}
+\end{algorithm}

@@ -1,0 +1,55 @@
+\begin{figure}[t]
+\centering
+\definecolor{scenA}{HTML}{2A78D6}
+\definecolor{scenB}{HTML}{17263A}
+\definecolor{scenMuted}{HTML}{5D6B7A}
+\definecolor{scenRule}{HTML}{AAB4C0}
+\resizebox{\columnwidth}{!}{%
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\scriptsize,
+  blk/.style={rounded corners=1.5pt,minimum width=.74cm,minimum height=.46cm,inner sep=0pt,
+              text=white,font=\sffamily\scriptsize\bfseries},
+  lab/.style={anchor=east,text=scenMuted,inner sep=0pt},
+  num/.style={inner sep=0pt}]
+% chronological concepts
+\foreach \i/\v/\t in {1/10/21,2/9/18,3/9/19,4/11/19}{
+  \node[blk,fill=scenA] at (1.62+0.8*\i,3.1) {C\i};
+  \node[num] at (1.62+0.8*\i,2.58) {\v};
+  \node[num] at (1.62+0.8*\i,2.26) {\t};}
+\foreach \i/\v/\t in {5/10/20,6/11/23,7/16/31,8/8/15}{
+  \node[blk,fill=scenB] at (1.80+0.8*\i,3.1) {C\i};
+  \node[num] at (1.80+0.8*\i,2.58) {\v};
+  \node[num] at (1.80+0.8*\i,2.26) {\t};}
+\node[text=scenA,font=\sffamily\scriptsize\bfseries] at (3.62,3.56) {O4a};
+\node[text=scenB,font=\sffamily\scriptsize\bfseries] at (7.00,3.56) {O4b};
+\node[lab] at (1.9,3.1) {concept};
+\node[lab] at (1.9,2.58) {validation mergers};
+\node[lab] at (1.9,2.26) {test mergers};
+\draw[scenRule,-{Stealth[length=3pt]}] (2.05,3.56)--(3.2,3.56);
+\node[text=scenMuted,anchor=east,inner sep=0pt] at (1.9,3.56) {time};
+% scenarios
+\draw[scenA,line width=1.1pt] (2.05,1.82)--(5.19,1.82);
+\node[text=scenA,anchor=north] at (3.62,1.78) {within O4a};
+\draw[scenB,line width=1.1pt] (5.43,1.82)--(8.57,1.82);
+\node[text=scenB,anchor=north] at (7.00,1.78) {within O4b};
+\draw[scenMuted,line width=1.1pt,-{Stealth[length=4pt]}] (2.05,1.22)--(8.57,1.22);
+\node[text=scenMuted,anchor=north] at (5.31,1.18) {O4a$\rightarrow$O4b (eight concepts)};
+% per-concept noise split: 1500/100/150/250/500 of 2500 clips, drawn to scale
+\node[lab] at (1.9,0.36) {noise clips};
+\node[lab] at (1.9,0.08) {per concept};
+\fill[scenB]         (2.05,0.02) rectangle (5.962,0.42);
+\fill[scenRule]      (5.99,0.02) rectangle (6.223,0.42);
+\fill[scenMuted]     (6.25,0.02) rectangle (6.614,0.42);
+\fill[scenA!45]      (6.64,0.02) rectangle (7.266,0.42);
+\fill[scenA]         (7.29,0.02) rectangle (8.57,0.42);
+\node[text=white] at (4.0,0.22) {training 1500};
+\node[text=white] at (7.93,0.22) {test 500};
+\draw[scenRule] (6.106,0.02)--(6.106,-0.12)--(5.3,-0.12);
+\node[anchor=east,inner sep=1pt] at (5.3,-0.12) {reference 100};
+\draw[scenRule] (6.432,0.02)--(6.432,-0.42)--(5.3,-0.42);
+\node[anchor=east,inner sep=1pt] at (5.3,-0.42) {threshold 150};
+\draw[scenRule] (6.953,0.02)--(6.953,-0.27)--(7.2,-0.27);
+\node[anchor=west,inner sep=1pt] at (7.2,-0.27) {validation 250};
+\end{tikzpicture}}
+\caption{Continual scenarios. Each observing run is divided into four chronological concepts, and the model is updated one concept at a time. Every concept provides 2500 noise clips, split by source file into five roles (bottom bar, drawn to scale). Merger clips are used only for validation and testing.}
+\label{fig:nccf-scenario}
+\end{figure}

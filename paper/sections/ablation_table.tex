@@ -1,0 +1,28 @@
+\begin{table}[t]\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Ablation of NCCF after the last concept (ROC-AUC, mean $\pm$ sample standard deviation over three seeds; energy is deterministic). Each row changes one element of the full method, which uses the three scores, equal weights for current and past noise, and 50 ms windows. %The best mean in each column at the printed precision is in bold.
+}
+\label{tab:ablation}
+\begin{tabular}{lccc}\toprule
+Variant & O4a & O4b & O4a$\rightarrow$O4b \\\midrule
+\multicolumn{4}{l}{\textit{Scores used (calibrated)}} \\
+\quad Energy (E) & $0.935$ & $0.952$ & $0.941$ \\
+\quad Replay AE (R) & $0.910{\scriptstyle\pm0.007}$ & $0.921{\scriptstyle\pm0.027}$ & $0.923{\scriptstyle\pm0.032}$ \\
+\quad RPC AE (A) & $0.913{\scriptstyle\pm0.017}$ & $0.941{\scriptstyle\pm0.011}$ & $0.916{\scriptstyle\pm0.009}$ \\
+\quad E + R & $0.935{\scriptstyle\pm0.005}$ & $0.953{\scriptstyle\pm0.002}$ & ${0.945}{\scriptstyle\pm0.014}$ \\
+\quad E + A & ${0.938}{\scriptstyle\pm0.003}$ & $0.956{\scriptstyle\pm0.006}$ & $0.942{\scriptstyle\pm0.004}$ \\
+\quad R + A & $0.926{\scriptstyle\pm0.010}$ & $0.943{\scriptstyle\pm0.010}$ & $0.934{\scriptstyle\pm0.014}$ \\
+\midrule
+\multicolumn{4}{l}{\textit{Calibration (three scores)}} \\
+\quad None (raw scores) & $0.936{\scriptstyle\pm0.000}$ & $0.954{\scriptstyle\pm0.001}$ & $0.939{\scriptstyle\pm0.005}$ \\
+\quad z-score & $0.935{\scriptstyle\pm0.005}$ & $0.954{\scriptstyle\pm0.003}$ & $0.941{\scriptstyle\pm0.015}$ \\
+\quad Past noise only & $0.937{\scriptstyle\pm0.007}$ & $0.954{\scriptstyle\pm0.005}$ & $0.944{\scriptstyle\pm0.011}$ \\
+\quad Current noise only & $0.935{\scriptstyle\pm0.008}$ & $0.954{\scriptstyle\pm0.005}$ & $0.944{\scriptstyle\pm0.010}$ \\
+\midrule
+\multicolumn{4}{l}{\textit{Window length}} \\
+\quad 25 ms & $0.933{\scriptstyle\pm0.007}$ & $0.953{\scriptstyle\pm0.005}$ & $0.942{\scriptstyle\pm0.007}$ \\
+\quad 100 ms & $0.929{\scriptstyle\pm0.003}$ & ${0.958}{\scriptstyle\pm0.004}$ & $0.944{\scriptstyle\pm0.011}$ \\
+\quad 200 ms & $0.925{\scriptstyle\pm0.001}$ & $0.957{\scriptstyle\pm0.005}$ & $0.942{\scriptstyle\pm0.008}$ \\
+\midrule
+NCCF (full) & $0.936{\scriptstyle\pm0.007}$ & $0.954{\scriptstyle\pm0.005}$ & ${0.945}{\scriptstyle\pm0.010}$ \\
+\bottomrule\end{tabular}
+\end{table}

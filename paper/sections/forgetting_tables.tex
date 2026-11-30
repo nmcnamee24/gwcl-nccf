@@ -1,0 +1,57 @@
+\begin{table*}[t]\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{ROC-AUC forgetting. Lower values indicate less loss. $F_{\rm RW}$ uses all preceding stages in Equation \ref{eq:rwalk-forgetting}; $F_+$ restricts the peak to stages after learning the concept and clips each loss at zero. Entries are means $\pm$ sample SD across three seeds; energy is deterministic. Unavailable full-history entries are marked n/a. NCCF uses independently audited complete trajectories in all three scenarios.}
+\label{tab:forgetting-auroc}
+\begin{tabular}{lcccccc}\toprule
+ & \multicolumn{2}{c}{O4a} & \multicolumn{2}{c}{O4b} & \multicolumn{2}{c}{O4a$\rightarrow$O4b} \\
+Method & $F_{\rm RW}$ & $F_+$ & $F_{\rm RW}$ & $F_+$ & $F_{\rm RW}$ & $F_+$ \\\midrule
+Naive & $0.040{\scriptstyle\pm0.043}$ & $0.041{\scriptstyle\pm0.041}$ & $0.019{\scriptstyle\pm0.017}$ & $0.015{\scriptstyle\pm0.012}$ & $0.028{\scriptstyle\pm0.011}$ & $0.023{\scriptstyle\pm0.006}$ \\
+Frozen base & $0.000{\scriptstyle\pm0.000}$ & $0.000{\scriptstyle\pm0.000}$ & $0.000{\scriptstyle\pm0.000}$ & $0.000{\scriptstyle\pm0.000}$ & $0.000{\scriptstyle\pm0.000}$ & $0.000{\scriptstyle\pm0.000}$ \\
+Cumulative & $-0.007{\scriptstyle\pm0.013}$ & $0.004{\scriptstyle\pm0.007}$ & $0.017{\scriptstyle\pm0.019}$ & $0.011{\scriptstyle\pm0.008}$ & $0.014{\scriptstyle\pm0.009}$ & $0.015{\scriptstyle\pm0.008}$ \\
+Replay & $-0.004{\scriptstyle\pm0.015}$ & $0.009{\scriptstyle\pm0.003}$ & $0.022{\scriptstyle\pm0.027}$ & $0.016{\scriptstyle\pm0.021}$ & $0.030{\scriptstyle\pm0.035}$ & $0.031{\scriptstyle\pm0.033}$ \\
+Enhanced replay & $0.031{\scriptstyle\pm0.012}$ & $0.031{\scriptstyle\pm0.013}$ & $0.012{\scriptstyle\pm0.009}$ & $0.005{\scriptstyle\pm0.006}$ & $0.018{\scriptstyle\pm0.017}$ & $0.018{\scriptstyle\pm0.014}$ \\
+EWC & $0.024{\scriptstyle\pm0.031}$ & $0.028{\scriptstyle\pm0.024}$ & $0.010{\scriptstyle\pm0.023}$ & $0.009{\scriptstyle\pm0.009}$ & $0.023{\scriptstyle\pm0.018}$ & $0.017{\scriptstyle\pm0.016}$ \\
+RPC & $0.009{\scriptstyle\pm0.027}$ & $0.019{\scriptstyle\pm0.016}$ & $-0.009{\scriptstyle\pm0.016}$ & $0.000{\scriptstyle\pm0.000}$ & $0.022{\scriptstyle\pm0.007}$ & $0.020{\scriptstyle\pm0.006}$ \\
+% MoE adapters & $0.004{\scriptstyle\pm0.003}$ & $0.004{\scriptstyle\pm0.003}$ & $0.001{\scriptstyle\pm0.000}$ & $0.000{\scriptstyle\pm0.000}$ & $0.123{\scriptstyle\pm0.190}$ & $0.091{\scriptstyle\pm0.140}$ \\
+PNN & $0.028{\scriptstyle\pm0.016}$ & $0.018{\scriptstyle\pm0.009}$ & $0.037{\scriptstyle\pm0.040}$ & $0.016{\scriptstyle\pm0.014}$ & $0.019{\scriptstyle\pm0.003}$ & $0.011{\scriptstyle\pm0.006}$ \\
+NCCF (energy only) & $0.000$ & $0.000$ & $0.000$ & $0.000$ & $0.000$ & $0.000$ \\
+NCCF (unaligned) & \textit{n/a} & $0.006{\scriptstyle\pm0.003}$ & \textit{n/a} & $0.001{\scriptstyle\pm0.001}$ & \textit{n/a} & $0.011{\scriptstyle\pm0.006}$ \\
+NCCF (full) & \textit{n/a} & $0.007{\scriptstyle\pm0.005}$ & \textit{n/a} & $0.000{\scriptstyle\pm0.001}$ & \textit{n/a} & $0.011{\scriptstyle\pm0.008}$ \\
+\bottomrule\end{tabular}\end{table*}
+\begin{table*}[t]\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{AP forgetting. Lower values indicate less loss. $F_{\rm RW}$ uses all preceding stages in Equation \ref{eq:rwalk-forgetting}; $F_+$ restricts the peak to stages after learning the concept and clips each loss at zero. Entries are means $\pm$ sample SD across three seeds; energy is deterministic. Unavailable full-history entries are marked n/a. NCCF uses independently audited complete trajectories in all three scenarios.}
+\label{tab:forgetting-average_precision}
+\begin{tabular}{lcccccc}\toprule
+ & \multicolumn{2}{c}{O4a} & \multicolumn{2}{c}{O4b} & \multicolumn{2}{c}{O4a$\rightarrow$O4b} \\
+Method & $F_{\rm RW}$ & $F_+$ & $F_{\rm RW}$ & $F_+$ & $F_{\rm RW}$ & $F_+$ \\\midrule
+Naive & $0.053{\scriptstyle\pm0.119}$ & $0.073{\scriptstyle\pm0.102}$ & $0.069{\scriptstyle\pm0.073}$ & $0.049{\scriptstyle\pm0.031}$ & $0.135{\scriptstyle\pm0.083}$ & $0.114{\scriptstyle\pm0.073}$ \\
+Frozen base & $0.000{\scriptstyle\pm0.000}$ & $0.000{\scriptstyle\pm0.000}$ & $0.000{\scriptstyle\pm0.000}$ & $0.000{\scriptstyle\pm0.000}$ & $0.000{\scriptstyle\pm0.000}$ & $0.000{\scriptstyle\pm0.000}$ \\
+Cumulative & $-0.043{\scriptstyle\pm0.090}$ & $0.012{\scriptstyle\pm0.013}$ & $0.042{\scriptstyle\pm0.046}$ & $0.015{\scriptstyle\pm0.015}$ & $0.048{\scriptstyle\pm0.016}$ & $0.049{\scriptstyle\pm0.012}$ \\
+Replay & $-0.039{\scriptstyle\pm0.087}$ & $0.020{\scriptstyle\pm0.035}$ & $0.073{\scriptstyle\pm0.047}$ & $0.054{\scriptstyle\pm0.039}$ & $0.133{\scriptstyle\pm0.168}$ & $0.130{\scriptstyle\pm0.169}$ \\
+Enhanced replay & $0.075{\scriptstyle\pm0.017}$ & $0.074{\scriptstyle\pm0.017}$ & $0.039{\scriptstyle\pm0.071}$ & $0.013{\scriptstyle\pm0.010}$ & $0.044{\scriptstyle\pm0.057}$ & $0.044{\scriptstyle\pm0.043}$ \\
+EWC & $0.066{\scriptstyle\pm0.071}$ & $0.071{\scriptstyle\pm0.065}$ & $0.062{\scriptstyle\pm0.044}$ & $0.027{\scriptstyle\pm0.016}$ & $0.075{\scriptstyle\pm0.067}$ & $0.060{\scriptstyle\pm0.063}$ \\
+RPC & $0.016{\scriptstyle\pm0.064}$ & $0.030{\scriptstyle\pm0.051}$ & $-0.035{\scriptstyle\pm0.095}$ & $0.015{\scriptstyle\pm0.027}$ & $0.097{\scriptstyle\pm0.072}$ & $0.088{\scriptstyle\pm0.067}$ \\
+% MoE adapters & $0.022{\scriptstyle\pm0.026}$ & $0.020{\scriptstyle\pm0.023}$ & $0.002{\scriptstyle\pm0.003}$ & $0.001{\scriptstyle\pm0.002}$ & $0.165{\scriptstyle\pm0.176}$ & $0.121{\scriptstyle\pm0.125}$ \\
+PNN & $0.073{\scriptstyle\pm0.048}$ & $0.079{\scriptstyle\pm0.057}$ & $0.084{\scriptstyle\pm0.099}$ & $0.056{\scriptstyle\pm0.048}$ & $0.069{\scriptstyle\pm0.024}$ & $0.047{\scriptstyle\pm0.017}$ \\
+NCCF (energy only) & $0.000$ & $0.000$ & $0.000$ & $0.000$ & $0.000$ & $0.000$ \\
+NCCF (unaligned) & \textit{n/a} & $0.006{\scriptstyle\pm0.010}$ & \textit{n/a} & $0.010{\scriptstyle\pm0.007}$ & \textit{n/a} & $0.053{\scriptstyle\pm0.045}$ \\
+NCCF (full) & \textit{n/a} & $0.006{\scriptstyle\pm0.011}$ & \textit{n/a} & $0.013{\scriptstyle\pm0.009}$ & \textit{n/a} & $0.055{\scriptstyle\pm0.050}$ \\
+\bottomrule\end{tabular}\end{table*}
+\begin{table*}[t]\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{F1 forgetting. Lower values indicate less loss. $F_{\rm RW}$ uses all preceding stages in Equation \ref{eq:rwalk-forgetting}; $F_+$ restricts the peak to stages after learning the concept and clips each loss at zero. Entries are means $\pm$ sample SD across three seeds; energy is deterministic. Unavailable full-history entries are marked n/a. NCCF uses independently audited complete trajectories in all three scenarios.}
+\label{tab:forgetting-f1}
+\begin{tabular}{lcccccc}\toprule
+ & \multicolumn{2}{c}{O4a} & \multicolumn{2}{c}{O4b} & \multicolumn{2}{c}{O4a$\rightarrow$O4b} \\
+Method & $F_{\rm RW}$ & $F_+$ & $F_{\rm RW}$ & $F_+$ & $F_{\rm RW}$ & $F_+$ \\\midrule
+Naive & $0.086{\scriptstyle\pm0.053}$ & $0.086{\scriptstyle\pm0.053}$ & $0.083{\scriptstyle\pm0.079}$ & $0.059{\scriptstyle\pm0.042}$ & $0.150{\scriptstyle\pm0.048}$ & $0.116{\scriptstyle\pm0.028}$ \\
+Frozen base & $0.021{\scriptstyle\pm0.018}$ & $0.020{\scriptstyle\pm0.019}$ & $0.044{\scriptstyle\pm0.056}$ & $0.020{\scriptstyle\pm0.028}$ & $0.014{\scriptstyle\pm0.002}$ & $0.014{\scriptstyle\pm0.010}$ \\
+Cumulative & $-0.021{\scriptstyle\pm0.027}$ & $0.028{\scriptstyle\pm0.029}$ & $0.035{\scriptstyle\pm0.064}$ & $0.021{\scriptstyle\pm0.018}$ & $0.078{\scriptstyle\pm0.017}$ & $0.083{\scriptstyle\pm0.022}$ \\
+Replay & $-0.030{\scriptstyle\pm0.106}$ & $0.032{\scriptstyle\pm0.043}$ & $0.089{\scriptstyle\pm0.042}$ & $0.075{\scriptstyle\pm0.026}$ & $0.127{\scriptstyle\pm0.101}$ & $0.117{\scriptstyle\pm0.110}$ \\
+Enhanced replay & $0.061{\scriptstyle\pm0.012}$ & $0.063{\scriptstyle\pm0.012}$ & $0.044{\scriptstyle\pm0.099}$ & $0.033{\scriptstyle\pm0.028}$ & $0.031{\scriptstyle\pm0.089}$ & $0.056{\scriptstyle\pm0.056}$ \\
+EWC & $0.052{\scriptstyle\pm0.078}$ & $0.063{\scriptstyle\pm0.066}$ & $0.100{\scriptstyle\pm0.073}$ & $0.065{\scriptstyle\pm0.035}$ & $0.053{\scriptstyle\pm0.070}$ & $0.050{\scriptstyle\pm0.054}$ \\
+RPC & $-0.007{\scriptstyle\pm0.061}$ & $0.020{\scriptstyle\pm0.020}$ & $-0.052{\scriptstyle\pm0.068}$ & $0.005{\scriptstyle\pm0.009}$ & $0.100{\scriptstyle\pm0.056}$ & $0.082{\scriptstyle\pm0.061}$ \\
+% MoE adapters & $0.010{\scriptstyle\pm0.007}$ & $0.018{\scriptstyle\pm0.012}$ & $0.037{\scriptstyle\pm0.049}$ & $0.037{\scriptstyle\pm0.045}$ & $0.172{\scriptstyle\pm0.195}$ & $0.133{\scriptstyle\pm0.150}$ \\
+PNN & $0.087{\scriptstyle\pm0.016}$ & $0.084{\scriptstyle\pm0.018}$ & $0.095{\scriptstyle\pm0.081}$ & $0.070{\scriptstyle\pm0.068}$ & $0.050{\scriptstyle\pm0.006}$ & $0.045{\scriptstyle\pm0.016}$ \\
+NCCF (energy only) & $0.083$ & $0.049$ & $0.005$ & $0.005$ & $0.065$ & $0.017$ \\
+NCCF (unaligned) & \textit{n/a} & $0.015{\scriptstyle\pm0.023}$ & \textit{n/a} & $0.031{\scriptstyle\pm0.016}$ & \textit{n/a} & $0.046{\scriptstyle\pm0.027}$ \\
+NCCF (full) & \textit{n/a} & $0.009{\scriptstyle\pm0.015}$ & \textit{n/a} & $0.021{\scriptstyle\pm0.023}$ & \textit{n/a} & $0.055{\scriptstyle\pm0.027}$ \\
+\bottomrule\end{tabular}\end{table*}

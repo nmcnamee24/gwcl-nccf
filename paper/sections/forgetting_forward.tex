@@ -1,0 +1,112 @@
+% Added continual evaluation definitions and saved-scalar calculations.
+\begingroup\color{revisionbrown}
+\section{Forgetting and forward transfer}
+\label{app:forgetting-forward}
+
+\subsection{Peak-based forgetting}
+BWT compares final performance with the performance immediately after each
+concept was learned. A concept can improve at an intermediate stage and then
+lose part of that improvement while retaining a positive final BWT. Gains on
+one concept can also offset losses on another concept in the average.
+
+The forgetting measure of Chaudhry et al. \cite{Chaudhry_2018_ECCV} uses the
+best previous performance as its reference. Applying their Equation (3) to a
+metric $q$ on our fixed test concepts gives
+\begin{equation}
+ F_{\rm RW}^{(q,s)}=\frac{1}{T-1}\sum_{j=1}^{T-1}
+ \left(\max_{1\leq k<T}M^{(q,s)}_{k,j}-M^{(q,s)}_{T,j}\right).
+ \label{eq:rwalk-forgetting}
+\end{equation}
+The original work uses classification accuracy; we apply the same difference
+to ROC-AUC, AP, and F1. Equation \ref{eq:rwalk-forgetting} retains the original
+full-history maximum. For the single-AE baselines and energy, saved evaluations
+on future concepts provide the entries with $k<j$. The signed measure can be
+negative when the final performance exceeds every previous value. These gains
+can offset losses on other concepts.
+
+We also compute a post-learning variant,
+\begin{equation}
+ F_{\rm post}^{(q,s)}=\frac{1}{T-1}\sum_{j=1}^{T-1}
+ \left(\max_{j\leq k<T}M^{(q,s)}_{k,j}-M^{(q,s)}_{T,j}\right),
+ \label{eq:post-forgetting}
+\end{equation}
+which uses only stages after concept $j$ has been learned. The nonnegative
+version clips each concept's loss before averaging:
+\begin{equation}
+ F_+^{(q,s)}=\frac{1}{T-1}\sum_{j=1}^{T-1}
+ \max\left(0,\max_{j\leq k<T}M^{(q,s)}_{k,j}-M^{(q,s)}_{T,j}\right).
+ \label{eq:nonnegative-forgetting}
+\end{equation}
+Including stage $T$ in the post-learning maximum gives the same $F_+$.
+Clipping after averaging would give a different result. Equation
+\ref{eq:nonnegative-forgetting} is the peak-to-final measure reported below; it differs from the signed definition of
+\cite{Chaudhry_2018_ECCV}. Both variants exclude the final concept. We calculate
+each seed's task average first and then summarize the three seed values.
+
+Tables \ref{tab:forgetting-auroc}, \ref{tab:forgetting-average_precision}, and
+\ref{tab:forgetting-f1} report the signed full-history measure and $F_+$.
+The accompanying CSVs also contain $F_{\rm post}$ and final old-concept
+performance. On O4a, naive fine-tuning has an ROC-AUC BWT of approximately
+$0.001$, while $F_+$ is $0.041\pm0.041$. Replay has
+$F_+=0.009\pm0.003$, and cumulative retraining has $0.004\pm0.007$.
+Thus near-zero net BWT can accompany a larger loss from intermediate peaks.
+The values describe the inspected development cohorts. They do not establish
+a statistically significant ordering between methods. A frozen model's zero
+ranking-based forgetting must be considered together with its absolute
+performance and its lack of adaptation. F1 changes also include the effects
+of selecting a new validation threshold at every stage.
+
+\input{sections/forgetting_tables}
+
+\subsection{Forward transfer and the reference model}
+The forward transfer definition of Lopez-Paz and Ranzato
+\cite{LopezPaz_2017_NIPS} compares performance immediately before learning a
+concept with the performance of a randomly initialized model on that concept:
+\begin{equation}
+ \mathrm{FWT}_{\rm GEM}^{(q,s)}=\frac{1}{T-1}\sum_{j=2}^{T}
+ \left(M^{(q,s)}_{j-1,j}-b_j^{(q,s)}\right).
+ \label{eq:gem-fwt}
+\end{equation}
+Here $b_j^{(q,s)}$ is the matched random-initialization reference. The saved
+campaign contains future-concept test evaluations but lacks this reference
+vector. Consequently Equation \ref{eq:gem-fwt} is unavailable from these
+artifacts. Substituting chance ROC-AUC ($0.5$) would introduce a different
+reference, since an untrained reconstruction score need not have chance
+ranking on these data.
+
+We report two available diagnostics with explicit references. Raw
+pre-exposure performance is
+\begin{equation}
+ G_{\rm pre}^{(q,s)}=\frac{1}{T-1}\sum_{j=2}^{T}M^{(q,s)}_{j-1,j}.
+ \label{eq:pre-exposure}
+\end{equation}
+To measure the change due to updates after the first concept, we also report
+\begin{equation}
+ \Delta_1^{(q,s)}=\frac{1}{T-1}\sum_{j=2}^{T}
+ \left(M^{(q,s)}_{j-1,j}-M^{(q,s)}_{1,j}\right).
+ \label{eq:forward-first}
+\end{equation}
+Both terms use the same method, seed, and future-concept test set. The
+$j=2$ term is zero, because both terms use the first-stage model. Positive
+$\Delta_1$ indicates improved future-concept performance relative to keeping
+that model. It measures transfer beyond the first update and uses a different
+reference from Equation \ref{eq:gem-fwt}.
+
+Tables \ref{tab:forward-auroc}, \ref{tab:forward-average_precision}, and
+\ref{tab:forward-f1} report these diagnostics. The CSVs also retain the
+pyCLAD raw upper-triangle average, which averages every $M_{t,j}$ with $t<j$.
+That average weights concepts according to how many earlier evaluations they
+have and includes no reference subtraction. All future-concept measurements
+are retrospective test diagnostics. Training, reference fitting, and threshold
+selection use only the roles and concepts available at each stage; future
+scores are excluded from those choices. The F1 diagnostics reflect the
+threshold selected on the concepts observed so far.
+
+Unaligned fusion currently has verified lower-triangular scalar exports only,
+so its forward diagnostics and full-history forgetting are unavailable here.
+Current NCCF has independently audited complete lower-triangular trajectories
+for all three scenarios. Recovering its future-concept metrics requires a
+separate extraction and verification of the saved scores. Missing values remain explicitly marked in the tables.
+
+\input{sections/forward_tables}
+\endgroup

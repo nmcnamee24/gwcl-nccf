@@ -1,0 +1,17 @@
+\begin{table*}[t]\centering\small\setlength{\tabcolsep}{7pt}
+\caption{Complete NCCF continual metrics, mean $\pm$ sample standard deviation over three seeds. Incoming performance averages the diagonal, previous-concept performance averages the strict lower triangle, and lifelong performance averages the lower triangle including its diagonal. We compute each aggregate within a seed before summarizing the seeds. F1 uses the threshold selected on labeled validation data at each stage.}
+\label{tab:nccf-complete-continual}
+\begin{tabular}{llccc}\toprule
+Scenario & Evaluation & ROC-AUC & AP & F1 \\\midrule
+O4a & Incoming & $0.926\pm0.004$ & $0.524\pm0.010$ & $0.520\pm0.036$ \\
+ & Previous & $0.934\pm0.006$ & $0.597\pm0.021$ & $0.590\pm0.031$ \\
+ & Lifelong & $0.931\pm0.003$ & $0.568\pm0.015$ & $0.562\pm0.032$ \\
+\midrule
+O4b & Incoming & $0.952\pm0.001$ & $0.633\pm0.012$ & $0.642\pm0.013$ \\
+ & Previous & $0.956\pm0.005$ & $0.628\pm0.020$ & $0.675\pm0.034$ \\
+ & Lifelong & $0.954\pm0.003$ & $0.630\pm0.017$ & $0.662\pm0.020$ \\
+\midrule
+O4a$\rightarrow$O4b & Incoming & $0.943\pm0.002$ & $0.571\pm0.012$ & $0.597\pm0.008$ \\
+ & Previous & $0.940\pm0.004$ & $0.597\pm0.013$ & $0.623\pm0.003$ \\
+ & Lifelong & $0.941\pm0.003$ & $0.591\pm0.012$ & $0.617\pm0.003$ \\
+\bottomrule\end{tabular}\end{table*}

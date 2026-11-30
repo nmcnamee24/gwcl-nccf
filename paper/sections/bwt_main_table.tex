@@ -1,0 +1,18 @@
+\begin{table}[t]\centering\footnotesize\setlength{\tabcolsep}{2.5pt}
+\caption{Backward transfer (BWT) of ROC-AUC, mean $\pm$ sample standard deviation over three seeds. Positive values indicate that performance on earlier concepts improved after later updates. The best mean in each column is in bold. NCCF uses its verified aligned checkpoint trajectory.}
+\label{tab:bwt-main}
+\begin{tabular}{lccc}\toprule
+Method & O4a & O4b & O4a$\rightarrow$O4b \\\midrule
+Naive & $+0.001{\scriptstyle\pm0.038}$ & $-0.003{\scriptstyle\pm0.028}$ & $+0.007{\scriptstyle\pm0.017}$ \\
+Frozen base & $0.000{\scriptstyle\pm0.000}$ & $0.000{\scriptstyle\pm0.000}$ & $0.000{\scriptstyle\pm0.000}$ \\
+Cumulative & $+0.030{\scriptstyle\pm0.012}$ & $+0.001{\scriptstyle\pm0.013}$ & $+0.011{\scriptstyle\pm0.011}$ \\
+Replay & $+0.023{\scriptstyle\pm0.013}$ & $-0.001{\scriptstyle\pm0.030}$ & $+0.006{\scriptstyle\pm0.034}$ \\
+Enhanced replay & $+0.004{\scriptstyle\pm0.010}$ & $+0.006{\scriptstyle\pm0.008}$ & $+0.011{\scriptstyle\pm0.019}$ \\
+EWC & $+0.009{\scriptstyle\pm0.016}$ & $+0.011{\scriptstyle\pm0.029}$ & $+0.008{\scriptstyle\pm0.008}$ \\
+RPC & $\mathbf{+0.034}{\scriptstyle\pm0.016}$ & $\mathbf{+0.043}{\scriptstyle\pm0.004}$ & $\mathbf{+0.014}{\scriptstyle\pm0.008}$ \\
+% MoE adapters & $+0.010{\scriptstyle\pm0.016}$ & $0.000{\scriptstyle\pm0.000}$ & $-0.080{\scriptstyle\pm0.142}$ \\
+PNN & $-0.011{\scriptstyle\pm0.010}$ & $-0.002{\scriptstyle\pm0.017}$ & $+0.001{\scriptstyle\pm0.009}$ \\
+\midrule
+NCCF (unaligned) & $+0.014{\scriptstyle\pm0.007}$ & $+0.010{\scriptstyle\pm0.002}$ & $+0.002{\scriptstyle\pm0.010}$ \\
+NCCF (full) & $+0.012{\scriptstyle\pm0.009}$ & $+0.009{\scriptstyle\pm0.003}$ & $+0.002{\scriptstyle\pm0.012}$ \\
+\bottomrule\end{tabular}\end{table}

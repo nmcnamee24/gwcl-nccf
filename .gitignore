@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+runs/
+scratch/
+paper/build/
+*.part
+.DS_Store

@@ -1,0 +1,39 @@
+
+\section{Incoming and retention evaluation}
+\label{app:nccf-stage-audit}
+Let $M_{t,j}$ be the performance of the model obtained at stage $t$ on the fixed test set of concept $j$. Incoming performance uses $j=t$, and retention uses $j<t$. Only the concepts already learned at stage $t$ enter these averages.
+
+For each seed, we first compute the unweighted mean of the corresponding entries of $M$. We then report the mean and sample standard deviation of the three seed averages. The diagonal and the entries below it give two separate summaries. Their combination gives the lifelong average, in which earlier concepts contribute more entries. The pooled F1 of Table \ref{tab:strategy-endpoints} is computed separately, from the confusion counts of the last stage.
+\paragraph{NCCF.}
+NCCF has independently audited evaluations at every stage of all three scenarios for seeds 1, 2, and 3. Table \ref{tab:nccf-complete-continual} reports its incoming, previous-concept, and lifelong performance for ROC-AUC, AP, and F1. The four-concept scenarios provide 4 incoming and 6 previous-concept evaluations per seed; the combined scenario provides 8 and 28, respectively. Table \ref{tab:forgetting-main} reports peak-to-final forgetting, and Table \ref{tab:bwt-main} reports BWT. Table \ref{tab:nccf-diagonal-available} reports the final model on the most recent concept, a separate endpoint summary.
+\input{sections/nccf_continual_table}
+\paragraph{Unaligned fusion.}
+A complete evaluation at every stage is available for unaligned fusion. Tables \ref{tab:legacy-diagonal} and \ref{tab:legacy-retention} report its incoming performance and its retention on previous concepts. These values describe unaligned fusion; NCCF is evaluated separately with its aligned scores at every stage.
+\begin{table*}[t]\centering\small
+
+\caption{NCCF on the most recent concept after the last stage of each scenario. F1 uses the validation threshold of the scenario.}
+\label{tab:nccf-diagonal-available}
+\begin{tabular}{lcccc}\toprule
+Scenario & Concept & ROC-AUC & AP & F1 \\\midrule
+O4a & 4 & $0.954\pm0.004$ & $0.545\pm0.012$ & $0.500\pm0.084$ \\
+O4b & 4 & $0.983\pm0.006$ & $0.643\pm0.062$ & $0.690\pm0.076$ \\
+O4a$\rightarrow$O4b & 8 & $0.977\pm0.003$ & $0.574\pm0.014$ & $0.633\pm0.041$ \\
+\bottomrule\end{tabular}\par\vspace{1.5em}
+
+\caption{Incoming performance of unaligned fusion. For each seed, we average the diagonal entries of $M$, and we then summarize the three seed averages. F1 uses the validation threshold selected at each stage.}
+\label{tab:legacy-diagonal}
+\begin{tabular}{lcccc}\toprule
+Scenario & Entries per seed & ROC-AUC & AP & F1 \\\midrule
+O4a & 4 & $0.925\pm0.001$ & $0.496\pm0.027$ & $0.504\pm0.033$ \\
+O4b & 4 & $0.952\pm0.001$ & $0.625\pm0.011$ & $0.647\pm0.028$ \\
+O4a$\rightarrow$O4b & 8 & $0.943\pm0.002$ & $0.560\pm0.023$ & $0.575\pm0.009$ \\
+\bottomrule\end{tabular}\par\vspace{1.5em}
+
+\caption{Retention of unaligned fusion on previous concepts, with the same aggregation as in Table \ref{tab:legacy-diagonal}.}
+\label{tab:legacy-retention}
+\begin{tabular}{lcccc}\toprule
+Scenario & Entries per seed & ROC-AUC & AP & F1 \\\midrule
+O4a & 6 & $0.934\pm0.005$ & $0.583\pm0.034$ & $0.573\pm0.031$ \\
+O4b & 6 & $0.957\pm0.004$ & $0.629\pm0.019$ & $0.670\pm0.032$ \\
+O4a$\rightarrow$O4b & 28 & $0.939\pm0.005$ & $0.578\pm0.023$ & $0.598\pm0.019$ \\
+\bottomrule\end{tabular}\end{table*}

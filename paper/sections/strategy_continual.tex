@@ -1,0 +1,53 @@
+\section{Continual metrics of the competitors}
+\label{app:strategy-continual}
+For each seed, incoming ROC-AUC averages the diagonal entries $M_{t,t}$, and
+retention averages the entries $M_{t,j}$ with $j<t$. Lifelong ROC-AUC, AP, and
+F1 average both groups of entries. BWT is defined in
+Appendix \ref{app:bwt-analysis}. The data and the validation threshold policy
+are the same as in Table \ref{tab:strategy-endpoints}. The corresponding values
+for NCCF are reported separately in Table \ref{tab:nccf-complete-continual}.
+\begin{table*}[t]\centering\small\setlength{\tabcolsep}{4pt}
+\caption{Within O4a: continual metrics of the eight competitors, mean $\pm$ sample standard deviation over three seeds. The best mean in each column is in bold.}
+\begin{tabular}{lcccccc}\toprule
+& \multicolumn{3}{c}{ROC-AUC} & \multicolumn{2}{c}{Lifelong} & BWT \\
+Method & Incoming & Retention & Lifelong & AP & F1 & (ROC-AUC) \\\midrule
+Naive & $0.890{\scriptstyle\pm0.020}$ & $0.901{\scriptstyle\pm0.022}$ & $0.897{\scriptstyle\pm0.019}$ & $0.457{\scriptstyle\pm0.065}$ & $0.433{\scriptstyle\pm0.092}$ & $0.001{\scriptstyle\pm0.038}$ \\
+Frozen base & $0.857{\scriptstyle\pm0.018}$ & $0.860{\scriptstyle\pm0.019}$ & $0.859{\scriptstyle\pm0.019}$ & $0.300{\scriptstyle\pm0.057}$ & $0.299{\scriptstyle\pm0.058}$ & $0.000{\scriptstyle\pm0.000}$ \\
+Cumulative & $\mathbf{0.899}{\scriptstyle\pm0.013}$ & $0.904{\scriptstyle\pm0.013}$ & $\mathbf{0.902}{\scriptstyle\pm0.012}$ & $0.479{\scriptstyle\pm0.071}$ & $\mathbf{0.472}{\scriptstyle\pm0.100}$ & $0.030{\scriptstyle\pm0.012}$ \\
+Replay & $0.891{\scriptstyle\pm0.005}$ & $0.902{\scriptstyle\pm0.011}$ & $0.898{\scriptstyle\pm0.005}$ & $0.465{\scriptstyle\pm0.013}$ & $0.461{\scriptstyle\pm0.025}$ & $0.023{\scriptstyle\pm0.013}$ \\
+Enhanced replay & $0.888{\scriptstyle\pm0.013}$ & $0.896{\scriptstyle\pm0.013}$ & $0.893{\scriptstyle\pm0.011}$ & $0.452{\scriptstyle\pm0.041}$ & $0.449{\scriptstyle\pm0.051}$ & $0.004{\scriptstyle\pm0.010}$ \\
+EWC & $0.883{\scriptstyle\pm0.023}$ & $0.895{\scriptstyle\pm0.012}$ & $0.890{\scriptstyle\pm0.016}$ & $0.413{\scriptstyle\pm0.069}$ & $0.398{\scriptstyle\pm0.077}$ & $0.009{\scriptstyle\pm0.016}$ \\
+RPC & $0.888{\scriptstyle\pm0.011}$ & $\mathbf{0.909}{\scriptstyle\pm0.023}$ & $0.900{\scriptstyle\pm0.018}$ & $\mathbf{0.484}{\scriptstyle\pm0.068}$ & $0.468{\scriptstyle\pm0.100}$ & $\mathbf{0.034}{\scriptstyle\pm0.016}$ \\
+% MoE adapters & $0.856{\scriptstyle\pm0.030}$ & $0.864{\scriptstyle\pm0.025}$ & $0.861{\scriptstyle\pm0.026}$ & $0.276{\scriptstyle\pm0.053}$ & $0.346{\scriptstyle\pm0.049}$ & $0.010{\scriptstyle\pm0.016}$ \\
+PNN & $0.850{\scriptstyle\pm0.020}$ & $0.848{\scriptstyle\pm0.014}$ & $0.849{\scriptstyle\pm0.015}$ & $0.348{\scriptstyle\pm0.053}$ & $0.323{\scriptstyle\pm0.064}$ & $-0.011{\scriptstyle\pm0.010}$ \\
+\bottomrule\end{tabular}\end{table*}
+\begin{table*}[t]\centering\small\setlength{\tabcolsep}{4pt}
+\caption{Within O4b: continual metrics of the eight competitors, mean $\pm$ sample standard deviation over three seeds. The best mean in each column is in bold.}
+\begin{tabular}{lcccccc}\toprule
+& \multicolumn{3}{c}{ROC-AUC} & \multicolumn{2}{c}{Lifelong} & BWT \\
+Method & Incoming & Retention & Lifelong & AP & F1 & (ROC-AUC) \\\midrule
+Naive & $0.929{\scriptstyle\pm0.006}$ & $0.928{\scriptstyle\pm0.020}$ & $0.928{\scriptstyle\pm0.014}$ & $0.510{\scriptstyle\pm0.046}$ & $0.539{\scriptstyle\pm0.056}$ & $-0.003{\scriptstyle\pm0.028}$ \\
+Frozen base & $0.931{\scriptstyle\pm0.017}$ & $0.925{\scriptstyle\pm0.020}$ & $0.927{\scriptstyle\pm0.019}$ & $0.515{\scriptstyle\pm0.070}$ & $0.530{\scriptstyle\pm0.053}$ & $0.000{\scriptstyle\pm0.000}$ \\
+Cumulative & $\mathbf{0.933}{\scriptstyle\pm0.013}$ & $\mathbf{0.936}{\scriptstyle\pm0.022}$ & $\mathbf{0.935}{\scriptstyle\pm0.018}$ & $\mathbf{0.544}{\scriptstyle\pm0.040}$ & $\mathbf{0.586}{\scriptstyle\pm0.029}$ & $0.001{\scriptstyle\pm0.013}$ \\
+Replay & $0.927{\scriptstyle\pm0.012}$ & $0.930{\scriptstyle\pm0.017}$ & $0.929{\scriptstyle\pm0.014}$ & $0.531{\scriptstyle\pm0.063}$ & $0.579{\scriptstyle\pm0.077}$ & $-0.001{\scriptstyle\pm0.030}$ \\
+Enhanced replay & $0.928{\scriptstyle\pm0.013}$ & $0.927{\scriptstyle\pm0.015}$ & $0.927{\scriptstyle\pm0.012}$ & $0.500{\scriptstyle\pm0.032}$ & $0.538{\scriptstyle\pm0.019}$ & $0.006{\scriptstyle\pm0.008}$ \\
+EWC & $0.926{\scriptstyle\pm0.008}$ & $0.930{\scriptstyle\pm0.021}$ & $0.929{\scriptstyle\pm0.010}$ & $0.511{\scriptstyle\pm0.009}$ & $0.531{\scriptstyle\pm0.019}$ & $0.011{\scriptstyle\pm0.029}$ \\
+RPC & $0.914{\scriptstyle\pm0.007}$ & $0.931{\scriptstyle\pm0.014}$ & $0.924{\scriptstyle\pm0.011}$ & $0.510{\scriptstyle\pm0.032}$ & $0.557{\scriptstyle\pm0.028}$ & $\mathbf{0.043}{\scriptstyle\pm0.004}$ \\
+% MoE adapters & $\mathbf{0.934}{\scriptstyle\pm0.015}$ & $0.930{\scriptstyle\pm0.016}$ & $0.932{\scriptstyle\pm0.015}$ & $0.539{\scriptstyle\pm0.042}$ & $0.571{\scriptstyle\pm0.062}$ & $-0.000{\scriptstyle\pm0.000}$ \\
+PNN & $0.902{\scriptstyle\pm0.048}$ & $0.902{\scriptstyle\pm0.049}$ & $0.902{\scriptstyle\pm0.049}$ & $0.454{\scriptstyle\pm0.091}$ & $0.492{\scriptstyle\pm0.092}$ & $-0.002{\scriptstyle\pm0.017}$ \\
+\bottomrule\end{tabular}\end{table*}
+\begin{table*}[t]\centering\small\setlength{\tabcolsep}{4pt}
+\caption{O4a$\rightarrow$O4b: continual metrics of the eight competitors, mean $\pm$ sample standard deviation over three seeds. The best mean in each column is in bold.}
+\begin{tabular}{lcccccc}\toprule
+& \multicolumn{3}{c}{ROC-AUC} & \multicolumn{2}{c}{Lifelong} & BWT \\
+Method & Incoming & Retention & Lifelong & AP & F1 & (ROC-AUC) \\\midrule
+Naive & $0.911{\scriptstyle\pm0.016}$ & $0.907{\scriptstyle\pm0.004}$ & $0.908{\scriptstyle\pm0.007}$ & $0.462{\scriptstyle\pm0.046}$ & $0.466{\scriptstyle\pm0.052}$ & $0.007{\scriptstyle\pm0.017}$ \\
+Frozen base & $0.867{\scriptstyle\pm0.016}$ & $0.865{\scriptstyle\pm0.016}$ & $0.865{\scriptstyle\pm0.016}$ & $0.309{\scriptstyle\pm0.046}$ & $0.322{\scriptstyle\pm0.033}$ & $0.000{\scriptstyle\pm0.000}$ \\
+Cumulative & $\mathbf{0.925}{\scriptstyle\pm0.005}$ & $\mathbf{0.924}{\scriptstyle\pm0.006}$ & $\mathbf{0.924}{\scriptstyle\pm0.006}$ & $\mathbf{0.536}{\scriptstyle\pm0.032}$ & $0.530{\scriptstyle\pm0.060}$ & $0.011{\scriptstyle\pm0.011}$ \\
+Replay & $0.918{\scriptstyle\pm0.004}$ & $0.921{\scriptstyle\pm0.011}$ & $0.921{\scriptstyle\pm0.009}$ & $0.534{\scriptstyle\pm0.031}$ & $\mathbf{0.550}{\scriptstyle\pm0.044}$ & $0.006{\scriptstyle\pm0.034}$ \\
+Enhanced replay & $0.917{\scriptstyle\pm0.014}$ & $0.917{\scriptstyle\pm0.013}$ & $0.917{\scriptstyle\pm0.013}$ & $0.521{\scriptstyle\pm0.050}$ & $0.531{\scriptstyle\pm0.052}$ & $0.011{\scriptstyle\pm0.019}$ \\
+EWC & $0.905{\scriptstyle\pm0.013}$ & $0.906{\scriptstyle\pm0.009}$ & $0.906{\scriptstyle\pm0.010}$ & $0.434{\scriptstyle\pm0.046}$ & $0.437{\scriptstyle\pm0.053}$ & $0.008{\scriptstyle\pm0.008}$ \\
+RPC & $0.903{\scriptstyle\pm0.013}$ & $0.907{\scriptstyle\pm0.021}$ & $0.906{\scriptstyle\pm0.019}$ & $0.465{\scriptstyle\pm0.066}$ & $0.484{\scriptstyle\pm0.063}$ & $\mathbf{0.014}{\scriptstyle\pm0.008}$ \\
+% MoE adapters & $0.832{\scriptstyle\pm0.034}$ & $0.795{\scriptstyle\pm0.104}$ & $0.804{\scriptstyle\pm0.088}$ & $0.238{\scriptstyle\pm0.070}$ & $0.290{\scriptstyle\pm0.084}$ & $-0.080{\scriptstyle\pm0.142}$ \\
+PNN & $0.866{\scriptstyle\pm0.018}$ & $0.857{\scriptstyle\pm0.016}$ & $0.859{\scriptstyle\pm0.017}$ & $0.378{\scriptstyle\pm0.045}$ & $0.391{\scriptstyle\pm0.051}$ & $0.001{\scriptstyle\pm0.009}$ \\
+\bottomrule\end{tabular}\end{table*}

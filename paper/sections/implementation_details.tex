@@ -1,0 +1,83 @@
+% All content in this new fragment is part of the brown review revision.
+\color{revisionbrown}
+\section{\texorpdfstring{\brownrevision{Implementation and data provenance}}{Implementation and data provenance}}
+\label{app:implementation-details}
+
+\paragraph{Reconstruction architecture.}
+The input has shape $1\times64\times4096$ (channel, frequency, time).
+Four two-dimensional convolutions have output channels $(8,16,16,8)$,
+kernels $4\times7$, strides $(2,1)$, and temporal dilations $(1,1,2,4)$.
+Their padding is $(1,3d)$ for temporal dilation $d$. Each is followed by GELU.
+A $1\times1$ convolution projects eight channels to one, giving a
+$1\times4\times4096$ representation. Five residual temporal blocks preserve
+this shape, with dilations $(8,32,128,256,512)$. Each block computes
+\begin{equation}
+ z\leftarrow z+\operatorname{Conv}_{1\times1}^{8\to1}
+ \bigl(\operatorname{GELU}(\operatorname{Conv}_{1\times3,d}^{1\to8}(z))\bigr),
+\end{equation}
+with temporal padding $d$. A $1\times1$ convolution and GELU expand the latent
+channel to eight. Four transposed convolutions reconstruct the input, with
+output channels $(16,16,8,1)$, kernels $4\times7$, strides $(2,1)$, and
+reversed temporal dilations $(4,2,1,1)$. Padding follows the encoder rule.
+GELU follows the first three decoder layers; the final output is linear.
+There is no temporal downsampling. All convolutions include biases, and the
+network uses no dropout. Vector access flattens the latent representation to
+16,384 entries for the continual strategies.
+
+The encoder, projection, temporal blocks, expansion, and decoder contain
+14,608, 9, 205, 16, and 14,601 parameters, respectively. Each AE thus has
+29,439 parameters. The replay and RPC copies total 58,878 parameters at
+inference. The energy score, empirical references, and fixed RPC anchors add
+no learned inference parameters. Replay data and calibration references require
+additional storage. Backbone reconstruction training uses mean squared error
+and Adam at learning rate $10^{-3}$; RPC adds its anchor penalty with weight
+0.25 and normalized latent codes.
+
+\paragraph{Replay and enhanced replay.}
+The replay strategy first updates its balanced memory with the current
+concept and then trains on that memory. For capacity $B$ and $t$ observed
+concepts, random selection retains at most $\lfloor B/t\rfloor$ clips per
+concept. Older concept subsets are reduced as concepts arrive. Enhanced replay
+trains on the concatenation of all current training clips and the previous
+memory, then updates the same type of balanced memory. Each backbone learning
+call uses 20 epochs. Thus enhanced replay and replay can process different
+numbers of examples even when their memory capacities agree.
+
+% \paragraph{MoE adapters.}
+% The evaluated adapter baseline adds a residual mixture to the flattened
+% 16,384-dimensional latent vector. Four experts each use a
+% $16384\to64\to16384$ multilayer perceptron with GELU between its linear
+% layers. A $16384\to64\to4$ router uses GELU and softmax; its two largest
+% weights are retained and renormalized for each clip. The weighted expert
+% output is added to the latent vector before decoding. The backbone is trained
+% on the first concept for 20 epochs and then frozen. At each concept, the
+% adapter trains for five epochs on current and buffered noise using AdamW at
+% $10^{-3}$. Its loss combines reconstruction error, a routing balance penalty
+% (weight 0.05), and distillation of the preceding adapter's latent output
+% (weight 0.25, when available). Training adds Gaussian router-logit noise with
+% standard deviation 0.01. The inference router uses no added noise. This
+% configuration uses four experts and full-backbone freezing.
+%
+\paragraph{Strain and event selection.}
+The source manifest identifies the H1 and L1 GWOSC O4a/O4b 4 kHz R1
+4096-second HDF5 archives for both background and event clips. The event
+identities and GPS times come from saved GWTC-4.0 and GWTC-5.0 JSON catalog
+snapshots for O4a and O4b, respectively. Selection uses the pinned observing-run
+bounds, paired source availability, and detector-quality metadata. It applies
+no additional astrophysical-probability or model-score filter to the catalog
+events. The background protocol excludes archive intervals within 600 seconds
+of the pinned catalog-event times and retains instrumental transients under
+the background-label policy.
+
+The expanded source pool selects 200 temporally stratified archive pairs per
+run and 50 nonoverlapping 32-second parents per pair. Whole physical source
+groups determine the training, calibration, validation, and test roles;
+connected event groups that share source files remain together. Approximately
+one third of the event source groups in each chronological quarter are assigned
+to validation and the remainder to testing, using split seed 42. The source
+manifest, catalog snapshots, and input-hash record are retained in the expanded
+interference experiment identified in Appendix \ref{app:nccf-artifacts}.
+The paper's reported test cohorts were inspected during method development;
+source separation describes their partitioning and does not provide fresh
+confirmation.
+\color{black}
